@@ -181,11 +181,11 @@ contains
        write(u,'(a)') '# H = 16*pi*W/abs(deltaEx)^2; formal real-frequency weak-mode expression.'
        write(u,'(a)') '# Signed fractions are not clamped; f_E_abs is a noncancelling contribution measure, not energy fraction.'
        write(u,'(a)') '# energy_status: 0=resolved,1=input,2=fields,3=wr_zero,4=response,5=derivative,'// &
-            '6=unresolved_H,7=collisions,8=root,9=arithmetic'
+            '6=unresolved_H,7=collisions,8=root,9=arithmetic,10=unconverged_derivative_estimate'
        write(u,'(a)') '# applicability bits: 1=abs(gamma/wr)>heating_gamma_ratio_max,'// &
             '2=weak-balance/near-reactive warning.'
        write(u,'(a)') '# species_status: 0=kinetic,1=cold_NA,2=absent,3=input/response,4=derivative,'// &
-            '5=energy,6=applicability'
+            '5=energy,6=applicability,7=unconverged_derivative_estimate'
        write(u,'(a)') '# response_code uses existing kernel statuses (including exact Doppler/cyclotron poles).'
        write(u,'(a)',advance='no') '# columns: record workflow scan outer point mode root_valid field_status '// &
             'energy_status applicability response_code kperp kpar omega_r gamma H_total H_E H_B H_species_total '// &
@@ -238,6 +238,8 @@ contains
           character(2048) :: warning_text
           write(warning_text,'(a,4i5)') &
          'WARNING: corrected heating/energy status, applicability, point, mode:',r%status,r%applicability,point,mode
+          if (r%status==heat_approximate) warning_text=trim(warning_text)// &
+               ' (unconverged frequency derivative; approximate energy and any reported heating)'
           call emit_warning(trim(warning_text))
        end block
     end if

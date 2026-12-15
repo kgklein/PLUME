@@ -16,6 +16,7 @@ module heating_energy
   integer,parameter :: heat_derivative=5,heat_unresolved=6,heat_collision=7,heat_root_failed=8,heat_arithmetic=9
   integer,parameter :: species_heat_ok=0,species_heat_cold=1,species_heat_absent=2,species_heat_failed=3
   integer,parameter :: species_heat_derivative=4,species_heat_energy=5,species_heat_applicability=6
+  integer,parameter,public :: heat_approximate=10,species_heat_approximate=7
   real,parameter :: derivative_tolerance=1.e-6
   integer,parameter :: derivative_levels=13
   type :: heating_result
@@ -64,7 +65,7 @@ contains
     complex :: best(size(spec),3,3),older_r(size(spec),3,3),difference(3,3),b(3)
     real :: previous_score(size(spec)),best_score(size(spec)),absolute_error(size(spec))
     real :: wr,h,relative,score,pair_score,merr,perr,value,nan,enorm,roundoff,gamma_ratio_max
-    logical :: resolved(size(spec))
+    logical :: available(size(spec))
     type(diagnostic_guard) :: guard
     integer :: n,s,level,ierr,arithmetic_status
     n=size(spec);call reset_heating(r,n,heat_invalid);nan=real(diagnostic_nan())
@@ -103,18 +104,18 @@ contains
     if (ierr/=0) then
        r%response_status=ierr;goto 900
     endif
-    resolved=.false.;best=diagnostic_nan();absolute_error=0.
+    available=.false.;best=diagnostic_nan();absolute_error=0.
     previous_score=huge(1.);best_score=huge(1.)
     do s=1,n
        if (spec(s)%D_s==0.) then
-          best(s,:,:)=0.;r%species(s)=0.;resolved(s)=.true.
+          best(s,:,:)=0.;r%species(s)=0.;available(s)=.true.
           r%matrix_error(s)=0.;r%projection_error(s)=0.;r%step(s)=0.
        else if (spec(s)%tau_s==0.) then
           call cold_frequency_derivative(spec(s),wr,kpar,kperp,a,best(s,:,:),ierr)
           if (ierr/=0) then
              r%response_status=ierr;goto 900
           endif
-          r%species(s)=quadratic(e,best(s,:,:));resolved(s)=.true.
+          r%species(s)=quadratic(e,best(s,:,:));available(s)=.true.
           r%matrix_error(s)=0.;r%projection_error(s)=0.;r%step(s)=0.
           absolute_error(s)=128.*epsilon(1.)*sqrt(sum(abs(best(s,:,:))**2))*enorm
        else
@@ -122,7 +123,8 @@ contains
           call heating_channels(e,low(s,:,:,:),r%raw_channels(:,s))
        endif
     enddo
-    if (.not.all(resolved)) then
+    where (available) best_score=0.
+    if (.not.all(available)) then
        do level=1,derivative_levels
           relative=.064/2.**(level-1);h=wr*relative
           call response_snapshot(spec,cmplx(wr+h,0.),kpar,kperp,a,plus,work_low,ierr,bessel,zet_in, &
@@ -144,10 +146,16 @@ contains
                    difference=richardson-prev_r(s,:,:)
                    merr=sqrt(sum(abs(difference)**2))/max(1.,sqrt(sum(abs(prev_r(s,:,:))**2)))
                    perr=abs(quadratic(e,difference))/max(1.,abs(quadratic(e,prev_r(s,:,:))))
+                   if (.not.all(ieee_is_finite([merr,perr]))) then
+                      r%status=heat_derivative;r%species_status(s)=species_heat_derivative
+                      goto 900
+                   endif
                    score=max(merr,perr)/derivative_tolerance
                    pair_score=max(score,previous_score(s))
-                   if (level>3 .and. pair_score<=1. .and. pair_score<best_score(s)) then
-                      best_score(s)=pair_score;best(s,:,:)=prev_r(s,:,:);resolved(s)=.true.
+                   ! The minimum finite pair always prefers a strict window (score <= 1).
+                   ! Retain its center even when every window misses the tolerance.
+                   if (level>3 .and. ieee_is_finite(pair_score) .and. pair_score<best_score(s)) then
+                      best_score(s)=pair_score;best(s,:,:)=prev_r(s,:,:);available(s)=.true.
                       r%species(s)=quadratic(e,best(s,:,:));r%step(s)=2.*relative
                       r%matrix_error(s)=max(merr,previous_score(s)*derivative_tolerance)
                       r%projection_error(s)=max(perr,previous_score(s)*derivative_tolerance)
@@ -165,9 +173,9 @@ contains
     endif
     r%status=heat_derivative
     do s=1,n
-       if (.not.resolved(s)) r%species_status(s)=species_heat_derivative
+       if (.not.available(s)) r%species_status(s)=species_heat_derivative
     enddo
-    if (.not.all(resolved)) goto 900
+    if (.not.all(available)) goto 900
     roundoff=128.*epsilon(1.)*(abs(r%electric)+abs(r%magnetic)+sum(abs(r%species)))
     r%uncertainty=sum(absolute_error)+roundoff
     call finish_energy(r)
@@ -187,7 +195,7 @@ contains
           r%species_status(s)=species_heat_applicability
        else
           r%power(s)=r%q(s)/r%total;r%channels(:,s)=r%raw_channels(:,s)/r%total
-          r%species_status(s)=species_heat_ok
+          r%species_status(s)=merge(species_heat_approximate,species_heat_ok,best_score(s)>1.)
        endif
     enddo
     if (any(spec%tau_s>0. .and. spec%D_s>0.) .and. r%applicability==0) &
@@ -202,7 +210,9 @@ contains
     if (.not.ieee_is_finite(r%electric)) r%electric=nan
     if (.not.ieee_is_finite(r%magnetic)) r%magnetic=nan
     if (.not.ieee_is_finite(r%species_total)) r%species_total=nan
-    if (r%status/=heat_ok) then
+    if (r%status==heat_ok) then
+       if (any(best_score>1.)) r%status=heat_approximate
+    else
        r%power=nan;r%channels=nan;r%total_power=nan
        do s=1,n
           if (spec(s)%tau_s>0. .and. spec(s)%D_s>0. .and. r%species_status(s)/=species_heat_derivative) &

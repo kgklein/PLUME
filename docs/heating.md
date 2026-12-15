@@ -195,14 +195,27 @@ extrapolation. For a species let \(F(w)=w\chi_H(w)\), fixed \(\mathbf k\)/plasma
  R(h)=\frac{4C(h)-C(2h)}{3}.
 \]
 
-The implementation tries 13 halving relative steps from \(0.064\) to \(0.000015625\),
-requiring successive estimates to resolve both matrix Frobenius norm and the
-\(\mathbf E\)-contracted scalar at tolerance \(10^{-6}\), with comparison scales \(\max(1,\text{norm/value})\).
-It selects the best stable window, not necessarily the smallest step. Exported
-`dmatrix_s`, `dproject_s` and `dstep_s` describe that window; uncertainty is an
-empirical numerical resolution estimate, not a rigorous error bound. Poles,
-Bessel/\(Z\) errors and cancellation can defeat convergence. No fallback silently
-substitutes the historical normalizer.
+PLUME uses 13 relative steps, halving from \(0.064\) through \(0.000015625\).
+For each adjacent pair of Richardson estimates it measures the change in the
+matrix (Frobenius norm) and in its fixed-\(\mathbf E\) projection (absolute value).
+Each change is scaled by the larger of unity and the corresponding magnitude
+of the preceding estimate. A three-estimate window converges when both
+changes on both sides of its center are at most \(10^{-6}\).
+
+PLUME selects the center of the window with the smallest maximum change,
+retaining the earlier window on ties. If no window converges, the best finite
+center can still supply an **approximate, unconverged** species energy.
+The total energy and all heating rates that use it then share this numerical
+uncertainty, even for species whose own derivatives converged. The existing
+total-energy and applicability checks still apply. A finite estimate does
+not certify accuracy.
+
+In the companion file, `dstep_sN` gives the center's relative step.
+Each of `dmatrix_sN` and `dproject_sN` includes the larger of the two
+changes on the first side of the window and its respective change on the
+second side. Their maximum gives the window's largest scaled change.
+The reported energy uncertainty is an empirical estimate without a rigorous
+error bound. Poles, Bessel/\(Z\) errors and cancellation can defeat convergence.
 
 Cold derivatives use the analytic differentiation of the normalized fluid
 momentum/continuity response. Exact real-frequency poles remain failures.
@@ -219,7 +232,7 @@ Corrected diagnostics require `collision_type=0`. They reject finite-rate physic
 rather than making new collisional claims. Legacy all-kinetic collisional
 behavior can be requested explicitly, with [known limitations](limitations.md).
 
-Failures include \(w_r=0\), real cold poles, nonfinite response, unresolved derivative,
+Failures include \(w_r=0\), real cold poles, nonfinite response, missing finite derivative window,
 unresolved \(H\) and unavailable \(E_x=1\) field. A valid complex dispersion root may
 therefore have unavailable real-frequency energy/heating. A cold singularity at
 \(w_r\) is not concealed by the mode's finite imaginary part.
