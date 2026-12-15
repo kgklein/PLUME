@@ -131,7 +131,7 @@
       </a>
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/heating_response.html#variable-exceptions~7">exceptions</a>
+            <a class="list-group-item" href="../module/heating_response.html#variable-exceptions~5">exceptions</a>
         </div>
       </div>
     </div>
@@ -220,12 +220,12 @@ susc/lam/solver_* state; shared kinetic equations and caches are reused.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
+                  <li class="list-inline-item"><a href='cold_reference.html'>cold_reference</a></li>
                   <li class="list-inline-item"><a href='vars.html'>vars</a></li>
+                  <li class="list-inline-item"><a href='species_moments.html'>species_moments</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
                   <li class="list-inline-item"><a href='cold_susceptibility.html'>cold_susceptibility</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/IEEE+arithmetic'>ieee_exceptions</a></li>
-                  <li class="list-inline-item"><a href='cold_reference.html'>cold_reference</a></li>
-                  <li class="list-inline-item"><a href='species_moments.html'>species_moments</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -916,7 +916,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-exceptions~7"></span>
+              <span class="anchor" id="variable-exceptions~5"></span>
               type(ieee_flag_type),
             </td>
               <td>private,</td>
@@ -966,7 +966,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~22"></span>
+              <span class="anchor" id="variable-n~17"></span>
               integer
             </td>
 <td></td>
@@ -981,7 +981,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~20"></span>
+              <span class="anchor" id="variable-x~14"></span>
               real
             </td>
 <td></td>
@@ -1032,7 +1032,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~3"></span>
+              <span class="anchor" id="variable-k~4"></span>
               real
             </td>
 <td></td>
@@ -1047,7 +1047,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~9"></span>
+              <span class="anchor" id="variable-z~13"></span>
               complex
             </td>
 <td></td>
@@ -1103,7 +1103,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-flags~8"></span>
+              <span class="anchor" id="variable-flags~6"></span>
               logical,
             </td>
               <td>public</td>
@@ -1120,7 +1120,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-halting~8"></span>
+              <span class="anchor" id="variable-halting~6"></span>
               logical,
             </td>
               <td>public</td>
@@ -1214,7 +1214,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~8"></span>
+              <span class="anchor" id="variable-e~6"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1274,7 +1274,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~9"></span>
+              <span class="anchor" id="variable-e~7"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1357,7 +1357,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-spec~2"></span>
+              <span class="anchor" id="variable-spec~4"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1387,7 +1387,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~7"></span>
+              <span class="anchor" id="variable-kpar~11"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1402,7 +1402,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~6"></span>
+              <span class="anchor" id="variable-kperp~7"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1447,7 +1447,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-low~2"></span>
+              <span class="anchor" id="variable-low~5"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1462,7 +1462,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~15"></span>
+              <span class="anchor" id="variable-ierr~14"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1477,7 +1477,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bessel~6"></span>
+              <span class="anchor" id="variable-bessel~9"></span>
               procedure(<a href='../interface/bessel_callback.html'>bessel_callback</a>)
             </td>
 <td></td>
@@ -1492,7 +1492,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-zet_in~6"></span>
+              <span class="anchor" id="variable-zet_in~9"></span>
               procedure(<a href='../interface/z_callback.html'>z_callback</a>)
             </td>
 <td></td>
@@ -1522,7 +1522,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-auxiliary_beta"></span>
+              <span class="anchor" id="variable-auxiliary_beta~3"></span>
               real,
             </td>
 <td>intent(in),</td>
@@ -1564,7 +1564,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~14"></span>
+              <span class="anchor" id="variable-s~7"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1579,7 +1579,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~11"></span>
+              <span class="anchor" id="variable-w~7"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1594,7 +1594,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~8"></span>
+              <span class="anchor" id="variable-kpar~12"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1609,7 +1609,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~7"></span>
+              <span class="anchor" id="variable-kperp~8"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1624,7 +1624,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~11"></span>
+              <span class="anchor" id="variable-a~8"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1654,7 +1654,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~16"></span>
+              <span class="anchor" id="variable-ierr~15"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1694,7 +1694,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-guard~10"></span>
+              <span class="anchor" id="variable-guard~8"></span>
               type(<a href='../type/diagnostic_guard.html'>diagnostic_guard</a>),
             </td>
 <td>intent(out)</td>
@@ -1734,7 +1734,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-guard~11"></span>
+              <span class="anchor" id="variable-guard~9"></span>
               type(<a href='../type/diagnostic_guard.html'>diagnostic_guard</a>),
             </td>
 <td>intent(in)</td>
@@ -1749,7 +1749,7 @@ Then d(w chi E)/dw=i D/(Q a^2)<em>(v'+a</em>u*eta' z).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~17"></span>
+              <span class="anchor" id="variable-ierr~16"></span>
               integer,
             </td>
 <td>intent(inout)</td>

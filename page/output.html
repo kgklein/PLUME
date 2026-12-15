@@ -615,7 +615,7 @@ remain complex-frequency diagnostics. The companion does not redefine Ew.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>Unresolved derivative</td>
+<td>No usable derivative estimate</td>
 </tr>
 <tr>
 <td>6</td>
@@ -633,13 +633,25 @@ remain complex-frequency diagnostics. The companion does not redefine Ew.</p>
 <td>9</td>
 <td>Nonfinite arithmetic</td>
 </tr>
+<tr>
+<td>10</td>
+<td>Approximate formal energy using at least one finite, unconverged derivative</td>
+</tr>
 </tbody>
 </table>
 <p>Applicability bits: 1 means abs(gamma/omega_r)&gt;.05; 2 means weak-balance or
 near-reactive warning. Both may be set. Formal H can be resolved while normalized
 Ps/channels are unavailable. Negative H alone is not failure. Species statuses:
 0 valid kinetic, 1 cold kinetic heating unavailable, 2 absent, 3 input/response
-failure, 4 derivative, 5 unavailable energy normalizer, 6 applicability.</p>
+failure, 4 derivative failure, 5 unavailable energy normalizer, 6 applicability,
+7 finite unconverged derivative used for this species.</p>
+<p>For <code>energy_status=10</code>, PLUME writes an explicit warning in <code>.warn</code>. All
+reported normalized heating rates and channels are approximate because they
+share the same energy denominator. Check the <a href="heating.html#derivatives-convergence-and-isolation">derivative window indicators</a>
+for each species. If applicability fails, species status 6 takes precedence
+over 7 and normalized heating remains NaN. For strictly converged heating,
+require energy status 0, applicability 0 and species status 0. The existing
+<code>.modeN</code> columns carry no quality flag. Use the matching <code>.energy</code> row.</p>
 <p>For corrected <code>rho_ref</code> parameter scans, comment records preserve the changing
 plasma without changing <code>plume-energy-v1</code> numeric columns:</p>
 <ul>

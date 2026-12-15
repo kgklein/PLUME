@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 3.5% of total for modules and submodules.">294 statements</a>
+                 title=" 3.6% of total for modules and submodules.">303 statements</a>
             </li>
 
         </ul>
@@ -148,6 +148,8 @@
             <a class="list-group-item" href="../module/heating_energy.html#variable-species_heat_derivative">species_heat_derivative</a>
             <a class="list-group-item" href="../module/heating_energy.html#variable-species_heat_energy">species_heat_energy</a>
             <a class="list-group-item" href="../module/heating_energy.html#variable-species_heat_applicability">species_heat_applicability</a>
+            <a class="list-group-item" href="../module/heating_energy.html#variable-heat_approximate">heat_approximate</a>
+            <a class="list-group-item" href="../module/heating_energy.html#variable-species_heat_approximate">species_heat_approximate</a>
             <a class="list-group-item" href="../module/heating_energy.html#variable-derivative_tolerance">derivative_tolerance</a>
             <a class="list-group-item" href="../module/heating_energy.html#variable-derivative_levels">derivative_levels</a>
         </div>
@@ -213,9 +215,9 @@ No production dispersion/root state is read or written by this module.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
+                  <li class="list-inline-item"><a href='heating_response.html'>heating_response</a></li>
                   <li class="list-inline-item"><a href='vars.html'>vars</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
-                  <li class="list-inline-item"><a href='heating_response.html'>heating_response</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -1185,6 +1187,40 @@ parameter
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-heat_approximate"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>heat_approximate</strong></td>
+<td> =</td>
+                <td>10</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-species_heat_approximate"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>species_heat_approximate</strong></td>
+<td> =</td>
+                <td>7</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-derivative_tolerance"></span>
               real,
             </td>
@@ -1253,7 +1289,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~6"></span>
+              <span class="anchor" id="variable-status~4"></span>
               integer,
             </td>
               <td>public</td>
@@ -1321,7 +1357,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-total~4"></span>
+              <span class="anchor" id="variable-total~2"></span>
               real,
             </td>
               <td>public</td>
@@ -1525,7 +1561,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-species~11"></span>
+              <span class="anchor" id="variable-species~4"></span>
               real,
             </td>
               <td>public,</td>
@@ -1728,7 +1764,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~11"></span>
+              <span class="anchor" id="variable-value~2"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1783,7 +1819,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-count~3"></span>
+              <span class="anchor" id="variable-count~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1798,7 +1834,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~7"></span>
+              <span class="anchor" id="variable-status~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1838,7 +1874,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-spec~3"></span>
+              <span class="anchor" id="variable-spec~2"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1853,7 +1889,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~12"></span>
+              <span class="anchor" id="variable-w~6"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1868,7 +1904,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~9"></span>
+              <span class="anchor" id="variable-kpar~4"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1883,7 +1919,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~8"></span>
+              <span class="anchor" id="variable-kperp~3"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1898,7 +1934,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~12"></span>
+              <span class="anchor" id="variable-a~6"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1913,7 +1949,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~10"></span>
+              <span class="anchor" id="variable-e~3"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1943,7 +1979,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bessel~7"></span>
+              <span class="anchor" id="variable-bessel~5"></span>
               procedure(<a href='../interface/bessel_callback.html'>bessel_callback</a>)
             </td>
 <td></td>
@@ -1958,7 +1994,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-zet_in~7"></span>
+              <span class="anchor" id="variable-zet_in~5"></span>
               procedure(<a href='../interface/z_callback.html'>z_callback</a>)
             </td>
 <td></td>
@@ -1988,7 +2024,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-heating_gamma_ratio_max~5"></span>
+              <span class="anchor" id="variable-heating_gamma_ratio_max~3"></span>
               real,
             </td>
 <td>intent(in),</td>
@@ -2068,7 +2104,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~11"></span>
+              <span class="anchor" id="variable-e~4"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -2083,7 +2119,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-low~4"></span>
+              <span class="anchor" id="variable-low~3"></span>
               complex,
             </td>
 <td>intent(in)</td>

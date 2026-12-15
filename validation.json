@@ -3,7 +3,7 @@
     "parameter_names": 91,
     "parameter_records": 91,
     "manual_pages": 16,
-    "source_links": 258,
+    "source_links": 259,
     "downloadable_inputs": [
       "inputs/example/adaptive_bessel.in",
       "inputs/example/cold_fields_parallel.in",
@@ -43,7 +43,7 @@
       "docs/models.md": 12,
       "docs/modes.md": 14,
       "docs/eigenfunctions.md": 66,
-      "docs/heating.md": 117,
+      "docs/heating.md": 116,
       "docs/output.md": 4,
       "docs/examples.md": 15,
       "docs/numerics.md": 13,

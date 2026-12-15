@@ -205,10 +205,10 @@ No physical input globals, reference-species lookup, or persistent cache.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/IEEE+arithmetic'>ieee_exceptions</a></li>
                   <li class="list-inline-item"><a href='nrtype.html'>nrtype</a></li>
                   <li class="list-inline-item"><a href='vars.html'>vars</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
-                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/IEEE+arithmetic'>ieee_exceptions</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -817,7 +817,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~25"></span>
+              <span class="anchor" id="variable-n~28"></span>
               integer
             </td>
 <td></td>
@@ -832,7 +832,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~21"></span>
+              <span class="anchor" id="variable-x~23"></span>
               real
             </td>
 <td></td>
@@ -883,7 +883,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~11"></span>
+              <span class="anchor" id="variable-kpar~14"></span>
               real
             </td>
 <td></td>
@@ -898,7 +898,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~11"></span>
+              <span class="anchor" id="variable-z~15"></span>
               complex
             </td>
 <td></td>
@@ -971,7 +971,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~12"></span>
+              <span class="anchor" id="variable-velocity~8"></span>
               real(kind=SP),
             </td>
               <td>public</td>
@@ -988,7 +988,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~10"></span>
+              <span class="anchor" id="variable-kpar~13"></span>
               real(kind=SP),
             </td>
               <td>public</td>
@@ -1072,7 +1072,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-species~12"></span>
+              <span class="anchor" id="variable-species~8"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1087,7 +1087,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-omega~16"></span>
+              <span class="anchor" id="variable-omega~17"></span>
               complex(kind=SPC),
             </td>
 <td>intent(in)</td>
@@ -1102,7 +1102,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-state~7"></span>
+              <span class="anchor" id="variable-state~8"></span>
               type(<a href='../type/kinetic_normalization.html'>kinetic_normalization</a>),
             </td>
 <td>intent(in)</td>
@@ -1117,7 +1117,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~7"></span>
+              <span class="anchor" id="variable-chi~6"></span>
               complex(kind=SPC),
             </td>
 <td>intent(out)</td>
@@ -1132,7 +1132,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~20"></span>
+              <span class="anchor" id="variable-ierr~18"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1147,7 +1147,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bessel~8"></span>
+              <span class="anchor" id="variable-bessel~10"></span>
               procedure(<a href='../interface/bessel_function~2.html'>bessel_function</a>)
             </td>
 <td></td>
@@ -1162,7 +1162,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-zet_in~8"></span>
+              <span class="anchor" id="variable-zet_in~10"></span>
               procedure(<a href='../interface/zeta_function~2.html'>zeta_function</a>)
             </td>
 <td></td>
@@ -1203,7 +1203,7 @@ Its equations and the warm-reference caller are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-omega~17"></span>
+              <span class="anchor" id="variable-omega~18"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1218,7 +1218,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~13"></span>
+              <span class="anchor" id="variable-value~17"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1233,7 +1233,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~21"></span>
+              <span class="anchor" id="variable-ierr~19"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1267,7 +1267,7 @@ Its equations and the warm-reference caller are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~13"></span>
+              <span class="anchor" id="variable-w~9"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1318,7 +1318,7 @@ Its equations and the warm-reference caller are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-species~13"></span>
+              <span class="anchor" id="variable-species~9"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1348,7 +1348,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-state~8"></span>
+              <span class="anchor" id="variable-state~9"></span>
               type(<a href='../type/kinetic_normalization.html'>kinetic_normalization</a>),
             </td>
 <td>intent(in)</td>
@@ -1363,7 +1363,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~8"></span>
+              <span class="anchor" id="variable-chi~7"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1378,7 +1378,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bessel~9"></span>
+              <span class="anchor" id="variable-bessel~11"></span>
               procedure(<a href='../interface/bessel_function~2.html'>bessel_function</a>)
             </td>
 <td></td>
@@ -1393,7 +1393,7 @@ Its equations and the warm-reference caller are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-zet_in~9"></span>
+              <span class="anchor" id="variable-zet_in~11"></span>
               procedure(<a href='../interface/zeta_function~2.html'>zeta_function</a>)
             </td>
 <td></td>
