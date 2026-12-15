@@ -211,14 +211,37 @@ class CorrectedHeatingTests(unittest.TestCase):
             results=self.evaluate([CP,E],[.73+0j,.73+0j],mode=2,e=np.array([0,1,0],complex),checked=checked,kpar=.31,kperp=.7)
             self.assertTrue(all(p['status'][0]==1 for p in results))
 
-    def test_unresolved_derivative_preserves_other_diagnostics(self):
+    def test_unconverged_mms_heating_estimate(self):
+        # Record 1 from reports/HEATING_DERIVATIVE_INVESTIGATION.md, without a scan.
+        text=(ROOT/'inputs/howes/mmsic11a_kvec.in').read_text().split('&maps')[0]
+        text=text.replace("dataName='mmsic'","dataName='mixed'").replace('option=2','option=-1').replace('nscan=2','nscan=0')
+        text=text.replace('1.E-2','9.9999999999999950E-003')
+        text+='&guess_1\ng_om=1.1660539163628749E-002\ng_gam=-5.8779866884637087E-009\n/\n'
+        for checked in [False,True]:
+            out,files=mixed.run(self.executables[checked],text)
+            self.assertEqual(out.returncode,0,out.stdout+out.stderr)
+            self.assertIn('unconverged frequency derivative',files['mmsic11a_kvec.warn'])
+            path=self.directory/'mms.energy'
+            path.write_text(files['mmsic11a_kvec.energy'])
+            row=load_plume_energy(path)
+            self.assertEqual([row[k][0] for k in ('energy_status','applicability','status_s1','status_s2')],[10,0,0,7])
+            self.assertGreater(max(row['dmatrix_s2'][0],row['dproject_s2'][0]),1e-6)
+            self.assertGreater(row['dstep_s2'][0],0.)
+            np.testing.assert_allclose(row['H_total'][0],772601.25326,rtol=1e-7)
+            for i in (1,2):
+                np.testing.assert_allclose(row[f'Ps_s{i}'][0],row[f'Q_s{i}'][0]/772601.25326,rtol=1e-7)
+                self.assertTrue(all(np.isfinite(row[f'C{c}_s{i}'][0]) for c in range(1,8)))
+
+    def test_noisy_derivative_preserves_applicability_veto(self):
         for checked in [False,True]:
             w=self.case('cold_reference_mixed')['w']
             stdin=f'{w.real:.17g} {w.imag:.17g} 4\n{w.real:.17g} {w.imag:.17g} 0\n'
             out,_=mixed.run(self.probes[checked],source([CP,E]),stdin)
             self.assertEqual(out.returncode,0,out.stdout+out.stderr)
             p,recovered=parse(out.stdout,2)
-            self.assertEqual(p['status'][0],5,p['status'])
+            # Finite injected noise permits an estimate, but fails weak balance.
+            self.assertEqual(p['status'][:2],[10,2],p['status'])
+            self.assertEqual(p['species'][1,0],6)
             self.assertTrue(np.isfinite(p['e']).all());self.assertTrue(np.isfinite(p['b']).all())
             self.assertTrue(np.isnan(p['species'][:,4]).all());self.assertTrue(np.isnan(p['channels']).all())
             self.assertTrue(np.isfinite(p['moments']).all())

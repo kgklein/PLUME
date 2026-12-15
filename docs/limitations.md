@@ -112,7 +112,7 @@ supported data readers; no cold-reference overlay extension is claimed here.
 | Only one species has NaN moments | Inspect its status, density and Doppler/cyclotron poles; D=0 gives undefined relative moments; valid other species/fields survive |
 | Cold species has NaN Ps/channels | Expected unavailability, not zero heat; its H_s may still be valid |
 | Warm Ps/channels NaN with finite H | Check applicability bits for strong/near-reactive mode, or species/normalizer status; do not force weak energy balance |
-| H/fractions unavailable | wr=0, real pole, unresolved derivative, cancellation or absent field; no small H floor; retain valid root/moments |
+| H/fractions unavailable | wr=0, real pole, no usable derivative, cancellation or absent field; no small H floor; retain valid root/moments |
 | Bessel cap warning | Finite calculation continued with unresolved tails; increase nmax and compare tensors/roots, not just one small coefficient |
 | Faddeeva nonrepresentable output | Lower-half-plane growth of Z can exceed binary64; distinguish range failure from a physical pole; no silent legacy fallback |
 | Different rho/d_ref curves | Convert k using sqrt(beta_R alpha_R), vtp and all tau; compare identical physical scan paths, not just identical numbers |
