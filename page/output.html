@@ -168,7 +168,7 @@ handles every family merely because a filename contains <code>.mode</code> or <c
 <tr>
 <td>Repeated map</td>
 <td><code>dispersion_O_&lt;scan-tag&gt;.map/.roots</code></td>
-<td>Same schemas at each scanned state</td>
+<td>Same schemas at each scanned state, with one <code>dispersion_O.index</code> per run</td>
 </tr>
 <tr>
 <td>Serial scan</td>
@@ -217,7 +217,7 @@ handles every family merely because a filename contains <code>.mode</code> or <c
 </tr>
 </tbody>
 </table>
-<p>The integer scan tags scale/truncate coordinate values; they are not units and
+<p>Outside option 4, integer scan tags scale/truncate coordinate values; they are not units and
 can collide for nearby endpoints. Treat numeric coordinate columns and matching
 input as authoritative. Use unique O/run directories and completed-file checks
 to avoid stale branches. <code>writeOut=.false.</code> does not prevent files or metadata.
@@ -241,6 +241,63 @@ written, an I/O warning is reported once on stderr and subsequent warnings are
 sent there. Warnings emitted before log initialization also use stderr.</p>
 <p><a id="maps-and-candidate-roots"></a></p>
 <h2>Maps and candidate roots</h2>
+<p><a id="map-scan-index"></a></p>
+<h3>Option 4 scan index</h3>
+<p>Option 4 replaces the truncated integer coordinate tags with
+<code>dispersion_O_&lt;parameter&gt;_&lt;index&gt;_&lt;value&gt;[_&lt;value2&gt;]</code>. The same stem takes
+the extensions <code>.map</code> and <code>.roots</code>. For example, the first two maps in the
+parallel firehose scan are</p>
+<div class="codehilite"><pre><span></span><code>dispersion_map_scan_parallel_firehose_kpar_000000_1.000000e-03.map
+dispersion_map_scan_parallel_firehose_kpar_000001_1.122018e-03.map
+</code></pre></div>
+
+<p>The six-digit index preserves scan order under alphabetical sorting, even
+for descending scans or identical rounded values. Option 4 maps every
+substep, from index zero through <code>ns*nres</code> inclusive. Both counts must be
+positive and their product must not exceed 999999.</p>
+<p>PLUME replaces <code>data/D/dispersion_O.index</code> at the start of the scan.
+The first line names the tab-separated columns. Each subsequent line
+records a pair after both files close, including an empty <code>.roots</code> file
+when no candidates were found. Use this list to exclude files left by
+earlier runs. Real columns carry 17 significant digits.</p>
+<table>
+<thead>
+<tr>
+<th>Columns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>Zero-based scan point</td>
+</tr>
+<tr>
+<td><code>scan_value</code>, <code>scan_value_2</code></td>
+<td>Scanned coordinate in input units. For a vector scan (<code>k</code>), the two values are <code>kperp</code> and <code>kpar</code>, in filename order. Otherwise the second is <code>NaN</code>. The <code>theta</code> tag uses degrees and <code>k_fixed_theta</code> uses the signed magnitude.</td>
+</tr>
+<tr>
+<td><code>kperp</code>, <code>kpar</code></td>
+<td>Actual wavevector components at the map evaluation</td>
+</tr>
+<tr>
+<td><code>betap</code>, <code>alphS_1</code></td>
+<td>Reference parallel beta and species 1 temperature anisotropy</td>
+</tr>
+<tr>
+<td><code>normalization</code>, <code>map_frequency_norm</code></td>
+<td>Wavevector and frequency window conventions</td>
+</tr>
+<tr>
+<td><code>frequency_scale</code></td>
+<td>Multiplier from the map window to cyclotron units. It is unity for <code>omega_ref</code> and <code>legacy</code>, including automatic legacy windows. For <code>kpar_va</code>, divide both output frequency coordinates by this value to recover parallel Alfvén units.</td>
+</tr>
+<tr>
+<td><code>map</code>, <code>roots</code></td>
+<td>Filenames relative to the index directory</td>
+</tr>
+</tbody>
+</table>
 <p><a id="map"></a></p>
 <h3>.map</h3>
 <p>No header. Each real-frequency block has ni+1 rows, followed by a blank line;

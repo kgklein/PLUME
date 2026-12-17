@@ -138,7 +138,7 @@
             <a class="list-group-item" href="../module/species_moments.html#variable-moment_cyclotron_pole">moment_cyclotron_pole</a>
             <a class="list-group-item" href="../module/species_moments.html#variable-moment_numerical">moment_numerical</a>
             <a class="list-group-item" href="../module/species_moments.html#variable-moment_absent">moment_absent</a>
-            <a class="list-group-item" href="../module/species_moments.html#variable-exceptions">exceptions</a>
+            <a class="list-group-item" href="../module/species_moments.html#variable-exceptions~5">exceptions</a>
         </div>
       </div>
     </div>
@@ -215,9 +215,9 @@ density=(delta n/n0)/(deltaEx/B0). All inputs use physical d_ref units.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='vars.html'>vars</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/IEEE+arithmetic'>ieee_exceptions</a></li>
+                  <li class="list-inline-item"><a href='vars.html'>vars</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -817,7 +817,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-exceptions"></span>
+              <span class="anchor" id="variable-exceptions~5"></span>
               type(ieee_flag_type),
             </td>
               <td>private,</td>
@@ -868,7 +868,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-flags"></span>
+              <span class="anchor" id="variable-flags~5"></span>
               logical,
             </td>
               <td>public</td>
@@ -885,7 +885,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-halting"></span>
+              <span class="anchor" id="variable-halting~5"></span>
               logical,
             </td>
               <td>public</td>
@@ -934,7 +934,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-species~4"></span>
+              <span class="anchor" id="variable-species~10"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -949,7 +949,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~4"></span>
+              <span class="anchor" id="variable-w~7"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -964,7 +964,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar~6"></span>
+              <span class="anchor" id="variable-kpar~7"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -979,7 +979,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~2"></span>
+              <span class="anchor" id="variable-kperp~7"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -994,7 +994,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~6"></span>
+              <span class="anchor" id="variable-a~7"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1009,7 +1009,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~4"></span>
+              <span class="anchor" id="variable-e~9"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1123,7 +1123,7 @@ Cold temperature and anisotropy fields are never read.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-species"></span>
+              <span class="anchor" id="variable-species~7"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1138,185 +1138,7 @@ Cold temperature and anisotropy fields are never read.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w"></span>
-              complex,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>w</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kpar_d"></span>
-              real,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kpar_d</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kperp_d"></span>
-              real,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kperp_d</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~3"></span>
-              real,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>a</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-e"></span>
-              complex,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>e</strong>(3)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-b"></span>
-              complex,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>b</strong>(3)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-velocity"></span>
-              complex,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>velocity</strong>(3)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-density"></span>
-              complex,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>density</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ierr~2"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ierr</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-              <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-calc_kinetic_moments"></span> <h3>public  subroutine <a href='../proc/calc_kinetic_moments.html'>calc_kinetic_moments</a>(species, w, kpar_d, kperp_d, a, e, chi, velocity, density, ierr)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Existing calc_eigen current/continuity method in physical coordinates.
-F=v+a<em>u</em>density*z; removing the density current is essential for drift.
-This is algebraically its original longitudinal elimination, without
-intermediate removable Doppler divisions. No kinetic closure is changed.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-species~2"></span>
-              type(<a href='../type/specie.html'>specie</a>),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>species</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-w~2"></span>
+              <span class="anchor" id="variable-w~4"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1376,7 +1198,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~2"></span>
+              <span class="anchor" id="variable-e~6"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1391,7 +1213,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~2"></span>
+              <span class="anchor" id="variable-b~3"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1399,14 +1221,14 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
               
             </td>
             <td>::</td>
-            <td><strong>chi</strong>(3,3)</td>
+            <td><strong>b</strong>(3)</td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~2"></span>
+              <span class="anchor" id="variable-velocity~4"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1421,7 +1243,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-density~2"></span>
+              <span class="anchor" id="variable-density"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1436,7 +1258,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~3"></span>
+              <span class="anchor" id="variable-ierr~12"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1457,11 +1279,14 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-calc_species_moments"></span> <h3>public  subroutine <a href='../proc/calc_species_moments.html'>calc_species_moments</a>(species, w, kpar_d, kperp_d, a, e, b, chi, velocity, density, status)  
+    <div class="card-header codesum"><span class="anchor" id="proc-calc_kinetic_moments"></span> <h3>public  subroutine <a href='../proc/calc_kinetic_moments.html'>calc_kinetic_moments</a>(species, w, kpar_d, kperp_d, a, e, chi, velocity, density, ierr)  
 </h3></div>
     <div class="card-body">
           
-  <p>Explicit state; original species ordering and per-species failure isolation.</p>
+  <p>Existing calc_eigen current/continuity method in physical coordinates.
+F=v+a<em>u</em>density*z; removing the density current is essential for drift.
+This is algebraically its original longitudinal elimination, without
+intermediate removable Doppler divisions. No kinetic closure is changed.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1476,7 +1301,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-species~3"></span>
+              <span class="anchor" id="variable-species~8"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(in)</td>
@@ -1484,14 +1309,14 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
               
             </td>
             <td>::</td>
-            <td><strong>species</strong>(:)</td>
+            <td><strong>species</strong></td>
             <td>
 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~3"></span>
+              <span class="anchor" id="variable-w~5"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1551,7 +1376,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~3"></span>
+              <span class="anchor" id="variable-e~7"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1566,7 +1391,182 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~2"></span>
+              <span class="anchor" id="variable-chi~5"></span>
+              complex,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>chi</strong>(3,3)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-velocity~5"></span>
+              complex,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>velocity</strong>(3)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-density~2"></span>
+              complex,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>density</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ierr~13"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ierr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-calc_species_moments"></span> <h3>public  subroutine <a href='../proc/calc_species_moments.html'>calc_species_moments</a>(species, w, kpar_d, kperp_d, a, e, b, chi, velocity, density, status)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Explicit state; original species ordering and per-species failure isolation.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-species~9"></span>
+              type(<a href='../type/specie.html'>specie</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>species</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~6"></span>
+              complex,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>w</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpar_d~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kpar_d</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kperp_d~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kperp_d</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~6"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~8"></span>
+              complex,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong>(3)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~4"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1581,7 +1581,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~3"></span>
+              <span class="anchor" id="variable-chi~6"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1596,7 +1596,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~3"></span>
+              <span class="anchor" id="variable-velocity~6"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1626,7 +1626,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~4"></span>
+              <span class="anchor" id="variable-status~5"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1666,7 +1666,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-guard~3"></span>
+              <span class="anchor" id="variable-guard~9"></span>
               type(<a href='../type/arithmetic_guard.html'>arithmetic_guard</a>),
             </td>
 <td>intent(out)</td>
@@ -1706,7 +1706,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-guard~4"></span>
+              <span class="anchor" id="variable-guard~10"></span>
               type(<a href='../type/arithmetic_guard.html'>arithmetic_guard</a>),
             </td>
 <td>intent(in)</td>
@@ -1721,7 +1721,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~4"></span>
+              <span class="anchor" id="variable-velocity~7"></span>
               complex,
             </td>
 <td>intent(inout)</td>
@@ -1751,7 +1751,7 @@ intermediate removable Doppler divisions. No kinetic closure is changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~5"></span>
+              <span class="anchor" id="variable-ierr~15"></span>
               integer,
             </td>
 <td>intent(inout)</td>

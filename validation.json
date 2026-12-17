@@ -1,9 +1,9 @@
 {
   "source": {
-    "parameter_names": 91,
-    "parameter_records": 91,
+    "parameter_names": 92,
+    "parameter_records": 92,
     "manual_pages": 16,
-    "source_links": 259,
+    "source_links": 263,
     "downloadable_inputs": [
       "inputs/example/adaptive_bessel.in",
       "inputs/example/cold_fields_parallel.in",
@@ -20,6 +20,7 @@
       "inputs/example/heating_corrected_kinetic.in",
       "inputs/example/heating_corrected_warm_reference.in",
       "inputs/example/heating_legacy.in",
+      "inputs/example/map_scan_parallel_firehose.in",
       "inputs/example/mixed_fields_warm_reference.in",
       "inputs/example/mixed_moments_multispecies.in",
       "inputs/example/mixed_scan_cold_reference.in",
@@ -41,7 +42,7 @@
       "docs/input.md": 0,
       "docs/normalization.md": 78,
       "docs/models.md": 12,
-      "docs/modes.md": 14,
+      "docs/modes.md": 25,
       "docs/eigenfunctions.md": 66,
       "docs/heating.md": 116,
       "docs/output.md": 4,
@@ -63,7 +64,7 @@
       "docs/modes.md": 2,
       "docs/eigenfunctions.md": 0,
       "docs/heating.md": 2,
-      "docs/output.md": 6,
+      "docs/output.md": 7,
       "docs/examples.md": 1,
       "docs/numerics.md": 0,
       "docs/limitations.md": 1,

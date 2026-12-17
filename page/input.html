@@ -136,7 +136,7 @@
       <p><a id="input-reference"></a></p>
 <h1>Input reference</h1>
 <p><a href="index.html">Manual home</a> · <a href="normalization.html">Normalization</a> · <a href="modes.html">Modes</a></p>
-<p>This reference covers the <strong>89 distinct case-insensitive input names</strong> used by PLUME.
+<p>This reference covers the <strong>92 distinct case-insensitive input names</strong> used by PLUME.
 They are invoked across 14 namelist definitions, 
 where seven alternative <code>k_range</code> layouts share names.
 The tables describe the parsers and checks.
@@ -433,6 +433,13 @@ path, including any prefixes and suffixes PLUME adds.</p>
 </thead>
 <tbody>
 <tr>
+<td><a id="param-map_frequency_norm"></a><code>map_frequency_norm</code> (character)</td>
+<td><code>'legacy'</code></td>
+<td>All frequency maps, including root initialization. <code>'legacy'</code> uses the supplied cyclotron bounds except for automatic all-kinetic option 4 windows. <code>'omega_ref'</code> fixes the window in cyclotron units. <code>'kpar_va'</code> fixes it in parallel Alfvén units.</td>
+<td>Both explicit windows require linear frequency axes and positive <code>nr</code>, <code>ni</code>. <code>'kpar_va'</code> requires positive <code>kpar</code>. See <a href="modes.html#frequency-window-units">conversion and plotting</a>.</td>
+<td><a href="https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/map_scan_parallel_firehose.in">map_scan_parallel_firehose.in</a></td>
+</tr>
+<tr>
 <td><a id="param-loggridw"></a><code>loggridw</code> (logical)</td>
 <td><strong>No safe default</strong></td>
 <td>Select the historical inconsistent logarithmic real-frequency map formula; linear recommended. Units: logical. Values: .true.  or  .false..</td>
@@ -449,28 +456,28 @@ path, including any prefixes and suffixes PLUME adds.</p>
 <tr>
 <td><a id="param-omi"></a><code>omi</code> (real)</td>
 <td><strong>No safe default</strong></td>
-<td>Initial real-frequency coordinate for a linear map; historical log origin differs. Units: Omega_R. Values: finite; &gt;0 if log.</td>
+<td>Initial real-frequency coordinate for a linear map; historical log origin differs. Units: as selected by <code>map_frequency_norm</code>. Values: finite; &gt;0 if log.</td>
 <td>&amp;maps. Linear endpoints work; log origin currently exponentiates omi rather than log10(omi).</td>
 <td>See group workflow / tests</td>
 </tr>
 <tr>
 <td><a id="param-omf"></a><code>omf</code> (real)</td>
 <td><strong>No safe default</strong></td>
-<td>Final real-frequency coordinate for a linear map; historical log endpoint differs. Units: Omega_R. Values: finite; &gt;0 if log.</td>
+<td>Final real-frequency coordinate for a linear map; historical log endpoint differs. Units: as selected by <code>map_frequency_norm</code>. Values: finite; &gt;0 if log.</td>
 <td>&amp;maps. Bounds ordering/grid positivity not comprehensively validated.</td>
 <td>See group workflow / tests</td>
 </tr>
 <tr>
 <td><a id="param-gami"></a><code>gami</code> (real)</td>
 <td><strong>No safe default</strong></td>
-<td>Initial signed imaginary-frequency coordinate for a linear map; historical log origin differs. Units: Omega_R, positive growth. Values: finite; nonzero magnitude if log.</td>
+<td>Initial signed imaginary-frequency coordinate for a linear map; historical log origin differs. Units: as selected by <code>map_frequency_norm</code>, positive growth. Values: finite; nonzero magnitude if log.</td>
 <td>&amp;maps. Log mode always negative; intended bounds currently not reproduced.</td>
 <td>See group workflow / tests</td>
 </tr>
 <tr>
 <td><a id="param-gamf"></a><code>gamf</code> (real)</td>
 <td><strong>No safe default</strong></td>
-<td>Final signed imaginary-frequency coordinate for a linear map; historical log endpoint differs. Units: Omega_R. Values: finite; nonzero magnitude if log.</td>
+<td>Final signed imaginary-frequency coordinate for a linear map; historical log endpoint differs. Units: as selected by <code>map_frequency_norm</code>. Values: finite; nonzero magnitude if log.</td>
 <td>&amp;maps. Same log-origin issue as gami.</td>
 <td>See group workflow / tests</td>
 </tr>
