@@ -41,15 +41,19 @@ module disprels
 !------------------------------------------------------------------------------
 !Greg Howes, 2006; Kristopher Klein, 2015
 !------------------------------------------------------------------------------
-    subroutine map_search
+    subroutine map_search(map_scale)
       !! Identifies minima in a prescribed region of complex frequency space.
-      use vars, only : loggridw,loggridg,omi,omf,gami,gamf,nr,ni,nroot_max
+      use vars, only : loggridw,loggridg,nr,ni,nroot_max,map_frequency_norm
+      use vars, only : input_omi=>omi,input_omf=>omf,input_gami=>gami,input_gamf=>gamf
+      use scan_support, only : parallel_frequency_scale
       use vars, only : nroots,wroots,writeOut,dataName,numroots,scan,print_Name
       use vars, only : betap,kperp,kpar,vtp,nspec,spec,option,outputName,positive_roots
       use vars, only : normalization, has_cold_species, dispersion_status,z_backend
       use cold_susceptibility, only : finite_complex, invalid_complex
       implicit none
       
+      real, optional, intent(out) :: map_scale
+      real :: omi,omf,gami,gamf,frequency_scale
       real :: dr
       !!Spacing for real frequency array.
 
@@ -141,7 +145,15 @@ module disprels
       real, dimension(:,:), allocatable :: temp_om2
       !! Array for sorting solutions.
 
-      !Allocate array for map values
+      ! Convert the original window once per map. All grid and root operations use Omega_ref.
+      frequency_scale=1.
+      if (map_frequency_norm=='kpar_va') frequency_scale=parallel_frequency_scale()
+      if (present(map_scale)) map_scale=frequency_scale
+      omi=input_omi*frequency_scale
+      omf=input_omf*frequency_scale
+      gami=input_gami*frequency_scale
+      gamf=input_gamf*frequency_scale
+
       allocate(val(0:nr,0:ni)); val(:,:)=0.
       allocate(dal(0:nr,0:ni)); dal(:,:)=cmplx(0.,0.)
       !Allocate array for complex frequencies
@@ -180,9 +192,15 @@ module disprels
             write(*,'(a,g14.6)')'v_drift s/v_A,ref =    ',spec(is)%vv_s
          enddo
          write(*,'(a)')'-=-=-=-=-=-=-=-=-=-'
-         write(*,'(a)')'Searching over:'
-         write(*,'(a,es10.3,a,es10.3,a)')'omega/Omega_ref  \in [',omi,',',omf,']'
-         write(*,'(a,es10.3,a,es10.3,a)')'gamma/Omega_ref \in [',gami,',',gamf,']'
+         if (map_frequency_norm/='legacy') then
+            write(*,'(3a,4es16.7)') 'Requested (',trim(map_frequency_norm),') omi omf gami gamf: ', &
+                 input_omi,input_omf,input_gami,input_gamf
+            write(*,'(a,4es16.7)') 'Effective (Omega_ref) omi omf gami gamf: ',omi,omf,gami,gamf
+         else
+            write(*,'(a)')'Searching over:'
+            write(*,'(a,es10.3,a,es10.3,a)')'omega/Omega_ref  \in [',omi,',',omf,']'
+            write(*,'(a,es10.3,a,es10.3,a)')'gamma/Omega_ref \in [',gami,',',gamf,']'
+         endif
          write(*,'(a)')'-=-=-=-=-=-=-=-=-=-'
       endif
     
@@ -667,6 +685,20 @@ end subroutine refine_guess
 
 !-=-=-=-=-
 !-=-=-=-=-=
+function map_coordinate_tag(value) result(tag)
+  ! Keep at least two exponent digits, including for values outside the ES...E2 range.
+  real, intent(in) :: value
+  character(16) :: tag
+  integer :: pos
+  write(tag,'(es16.6e3)') value
+  tag=adjustl(tag)
+  pos=index(tag,'E')
+  if (pos>0) then
+     tag(pos:pos)='e'
+     if (tag(pos+2:pos+2)=='0') tag=tag(:pos+1)//tag(pos+3:)
+  endif
+end function map_coordinate_tag
+
 subroutine map_scan
   use scan_support, only: scan_frame,initialize_scan_frame,scan_coordinates,check_scan_kpar, &
        wavevector_scan,refine_scan_point
@@ -676,14 +708,19 @@ subroutine map_scan
   !! Intervatively calls [[map_search(subroutine)]]
   !! over a fixed range of parameters.
   use vars, only : scan, spec, print_Name, sw, sw2, kperp, kpar
-  use vars, only : writeOut, pi
-  use vars, only : gami, gamf, omi, omf ,betap
+  use vars, only : writeOut, pi, dataName, outputName
+  use vars, only : gami, gamf, omi, omf, betap, map_frequency_norm
   use vars, only : collision_type, Kn, nspec, normalization, reference_scan_source
   !Local
 
   integer :: jj
   !! Parameter step index.
 
+  integer :: index_unit
+  character, parameter :: tab=achar(9)
+  character(path_buffer) :: stem
+  character(25) :: second
+  real :: coordinate, map_scale
   integer :: iq
   !! species index
   
@@ -715,6 +752,11 @@ subroutine map_scan
   if (has_cold_species()) call initialize_scan_frame(geometry,kperp,kpar)
   !Assign output name for scan is
   call set_map_pointers(outName,diff,diff2)
+  open(newunit=index_unit,file='data/'//trim(dataName)//'/dispersion_'//trim(outputName)//'.index', &
+       status='replace',action='write')
+  write(index_unit,'(*(a))') 'index',tab,'scan_value',tab,'scan_value_2',tab,'kperp',tab,'kpar',tab, &
+       'betap',tab,'alphS_1',tab,'normalization',tab,'map_frequency_norm',tab,'frequency_scale',tab,'map',tab,'roots'
+  flush(index_unit)
   !pointer sw, (and sw2 if needed) is assigned in GET_OUT_NAME 
 
     if ((scan(1)%style_s)==-1) then
@@ -796,60 +838,53 @@ subroutine map_scan
              sqrt(spec(iq)%mu_s/(spec(iq)%tau_s*spec(1)%alph_s))
      enddo
 
-     if ((scan(1)%style_s)==-1) then
-        !Scans with multiple components
-        if ((scan(1)%type_s)==0) then
-           !k_0 -> k_1; 
-           !k_0= current k
-           !kperp_1 = range_i, kpar_1 = range_f
+     coordinate=sw
+     second='NaN'
+     if (scan(1)%style_s==-1) then
+        select case (scan(1)%type_s)
+        case (0)
+           ! Preserve the historical all-kinetic vector scan update.
            if (.not.has_cold_species()) then
               kpari=kpar
               kperpi=kperp
            endif
-           write(print_Name,'(a,i0,a,i0)')&
-                trim(outName),int(10000*sw),&
-                '_',int(10000*sw2)
-        elseif ((scan(1)%type_s)==1) then
-           !theta_0 -> theta_1
-           !atan(kperp/kpar) -> theta_0
-           !swf ->  theta_1 in degrees
-           write(print_Name,'(a,i0)')&
-                trim(outName),int(10000*atan(sw/sw2)*180./pi)
-        elseif ((scan(1)%type_s)==2) then
-           !k_0-> k_1 along fixed (current) angle
-           !k_0 -> k_1; 
-           !k_0= current k
-           !|k_1|=swf
-           write(print_Name,'(a,i0)')&
-                trim(outName),int(10000*sign(sqrt(kperp**2+kpar**2),kpar))
+           write(second,'(es25.16e3)') sw2
+        case (1)
+           coordinate=atan(sw/sw2)*180./pi
+        case (2)
+           coordinate=sign(sqrt(kperp**2+kpar**2),kpar)
+        end select
+     endif
+     write(print_Name,'(a,i6.6,2a)') trim(outName),jj,'_',trim(map_coordinate_tag(coordinate))
+     if (scan(1)%style_s==-1 .and. scan(1)%type_s==0) &
+          print_Name=trim(print_Name)//'_'//trim(map_coordinate_tag(sw2))
+     if (scan(1)%style_s/=-1) write(*,*)trim(print_Name)
+
+     ! Only the historical all-kinetic scan replaces the namelist window.
+     if (map_frequency_norm=='legacy' .and. .not.has_cold_species()) then
+        write(*,'(a)')'Modifying Span of Complex Frequency Space:'
+        if (normalization=='d_ref') then
+           omi=-3.*sqrt(kperp**2.+kpar**2.)*sqrt(spec(1)%alph_s)
+           omf=-omi
+           gami=omi
+           gamf=0.5*sqrt(kperp**2.+kpar**2.)*sqrt(spec(1)%alph_s)
+        else
+           omi=-3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
+           omf=3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
+           gami=-3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
+           gamf=0.5*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
         endif
-     else
-        write(print_Name,'(a,i0)')&
-             trim(outName),int(10000*sw)
-        write(*,*)trim(print_Name)
      endif
+     call map_search(map_scale)
 
-     !Edit map span. Hard code in the desired range.
-     !Will add an improved interface for the future.
-     
-     if (.not.has_cold_species()) then
-     write(*,'(a)')'Modifying Span of Complex Frequency Space:'
-     if (normalization=='d_ref') then
-        omi=-3.*sqrt(kperp**2.+kpar**2.)*sqrt(spec(1)%alph_s)
-        omf=-omi
-        gami=omi
-        gamf=0.5*sqrt(kperp**2.+kpar**2.)*sqrt(spec(1)%alph_s)
-     else
-        omi=-3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
-        omf=3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
-        gami=-3.*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
-        gamf=0.5*sqrt(kperp**2.+kpar**2.)/sqrt(betap)
-     endif
-     
-     endif
-     call map_search
-
-  enddo  
+     ! map_search has closed both files, including an empty candidate list.
+     stem='dispersion_'//trim(outputName)//'_'//trim(print_Name)
+     write(index_unit,'(i0,a,es25.16e3,3a,4(es25.16e3,a),4a,es25.16e3,4a)') &
+          jj,tab,coordinate,tab,trim(second),tab,kperp,tab,kpar,tab,betap,tab,spec(1)%alph_s,tab, &
+          trim(normalization),tab,trim(map_frequency_norm),tab,map_scale,tab,trim(stem)//'.map',tab,trim(stem)//'.roots'
+     flush(index_unit)
+  enddo
+  close(index_unit)
   !End Parameter Scan
   
 end subroutine map_scan

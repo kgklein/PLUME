@@ -269,6 +269,9 @@ module vars
   !!F-> Read nroot_max initial guesses for complex frequency solutions.
   !!    Guesses determined by &guess_N lists in *.in file.
 
+   character(32), public :: map_frequency_norm='legacy'
+  !!Units of the requested frequency window.
+
    logical :: loggridw
   !!Set log or linear spacing for real frequency axis of the map search.
 

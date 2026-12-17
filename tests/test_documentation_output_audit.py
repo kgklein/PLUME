@@ -18,7 +18,7 @@ from linfpclib.linfpc import load_plume_energy,loadlinfpccepar,plume_input
 class DocumentationAuditTests(unittest.TestCase):
     def test_all_namelist_groups_are_inventoried(self):
         groups=namelists();self.assertEqual(len(groups),14)
-        self.assertEqual(len(set(p.lower() for g in groups for p in g['parameters'])),89)
+        self.assertEqual(len(set(p.lower() for g in groups for p in g['parameters'])),92)
         self.assertIn('heating_convention',groups[0]['parameters'])
     def test_example_inventory_parser_preserves_signed_parameters(self):
         groups=parse_input("&params normalization='d_ref' betap=0 /\n&species_1 tauS=0 Qs=-1 vvS=-0.1 /\n")

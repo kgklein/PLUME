@@ -23,7 +23,7 @@ Note that the cold and kinetic geometry restrictions differ, so consult the
 | 1 | Supplied roots or map initialization, then serial scans | use_map chooses maps or guess_N chooses initial roots | .modeN; eigen/heating/tensor according to each scan |
 | 2 | Two-coordinate grid, nscan=2 | use_map chooses maps or guess_N chooses initial roots| .modeN grid blocks; special flag rules below |
 | 3 | Deprecated historical hard-wired calculation | none | Stops; not a supported workflow |
-| 4 | Repeat frequency maps along one scan, nscan=1 | maps at each point | Tagged .map/.roots files only |
+| 4 | Repeat frequency maps along one scan, nscan=1 | maps at each point | Paired .map/.roots files and one .index file |
 | 5 | Experimental 'radial-model' continuation | maps or guess_N | Historical radial files; all kinetic only |
 | 6 | Gyrotropic FPC | maps or guess_N | Gyro velocity-grid files; all kinetic only |
 | 7 | Cartesian FPC | maps or guess_N | Projection/distribution/debug files; all kinetic only |
@@ -97,6 +97,52 @@ It writes `data/example/dispersion_map_par.map` and `.roots` (and any scans
 requested by the file). Use the matching input to interpret units. The audit
 found more .roots rows than nroot_max here; this is expected from writer order.
 
+<a id="frequency-window-units"></a>
+
+### Frequency window units
+
+`map_frequency_norm` in `&maps` selects the units of the real
+endpoints (`omi`, `omf`) and signed imaginary endpoints (`gami`, `gamf`). It applies to the standalone map in option 0,
+every map in option 4, and the initial root search in options 1, 2, 5, 6 and 7
+when `use_map=.true.`. PLUME uses the wavevector and plasma parameters at
+the time of each search, including the initial radial model state in option 5.
+Supplied guesses, refined roots, continuation and FPC calculations retain
+their frequencies in units of \(\Omega_{\rm ref}\).
+
+- `'legacy'` (default) uses the supplied bounds in cyclotron units except
+  for all-kinetic option 4 scans. In those scans PLUME replaces the four bounds
+  at each point with \((-3,3,-3,0.5)C\), where
+  \(C=|\mathbf{k}|\rho_{\rm ref}/\sqrt{\beta_{\parallel,\rm ref}}\) for `rho_ref`
+  and \(C=|\mathbf{k}|d_{\rm ref}\sqrt{A_{\rm ref}}\) for `d_ref`.
+  The historical logarithmic formulas still apply when enabled.
+- `'omega_ref'` uses the four input bounds directly in units of \(\Omega_{\rm ref}\)
+  throughout the scan.
+- `'kpar_va'` uses the same input window in units of \(k_\parallel v_{A,\rm ref}\)
+  at every point. PLUME multiplies all four original bounds by the current
+  positive, finite ratio
+  \[
+  S=\frac{k_\parallel v_{A,\rm ref}}{\Omega_{\rm ref}}=
+  \begin{cases}
+  (k_\parallel\rho_{\rm ref})/\sqrt{\beta_{\parallel,\rm ref} A_{\rm ref}}
+      & (\mathrm{rho\_ref}),\\
+  k_\parallel d_{\rm ref} & (\mathrm{d\_ref}).
+  \end{cases}
+  \]
+  Here \(A_{\rm ref}=T_{\perp,\rm ref}/T_{\parallel,\rm ref}\).
+  Each map evaluation requires \(k_\parallel>0\).
+
+Both explicit windows require `loggridw=.false.` and `loggridg=.false.`.
+The [parallel firehose example](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/map_scan_parallel_firehose.in)
+uses `swlog=.true.` for 60 logarithmic intervals in parallel wavenumber,
+yielding 61 linear frequency maps. With `writeOut=.true.`, PLUME prints
+the requested and effective bounds for each explicit window.
+
+Frequencies in `.map` (columns 1 and 2) and `.roots` (columns 5 and 6)
+remain in units of \(\Omega_{\rm ref}\). To plot a `kpar_va` window, divide
+both coordinates by \(S\) for that scan point. For option 4, read `frequency_scale`
+from the [scan index](output.md#map-scan-index) to avoid rounding the scan
+coordinates to the precision of the filename.
+
 <a id="linear-versus-historical-logarithmic-maps"></a>
 
 ### Linear versus historical logarithmic maps
@@ -108,7 +154,7 @@ For linear flags, i=0..nr and j=0..ni give
  w_{i,j}=\mathrm{gami}+j\frac{\mathrm{gamf}-\mathrm{gami}}{\mathrm{ni}}.
 \]
 
-All coordinates are \(\omega/\Omega_R\). `nr` and `ni` count intervals, meaning there are
+Use the effective bounds in \(\Omega_R\) units after conversion. `nr` and `ni` count intervals, meaning there are
 \((nr+1)(ni+1)\) grid points. 
 Signed imaginary endpoints are ordinary linear bounds.
 
@@ -212,8 +258,8 @@ proves branch identity.
 It accepts only one scan. 
 Eigen/tensor flags and legacy heating are ignored with warnings;
 corrected map heating is rejected. 
-Files remain determinant maps and candidate
-roots, without supplementary blocks. 
+Each scan point produces a determinant map and candidate root file.
+The scan index records completed pairs.
 Use a separately initialized supported
 root/scan workflow for diagnostics. No heating is added to maps.
 

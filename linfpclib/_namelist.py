@@ -13,7 +13,7 @@ _FIELDS = {
         **dict.fromkeys(['warnings_to_stdout','bessel_diagnostics','use_map','low_n','writeOut'], bool),
         **dict.fromkeys(['bessel_tol','betap','kperp','kpar','vtp','Kn'], float)},
     'species':dict.fromkeys(['tauS','muS','alphS','Qs','Ds','vvS'], float),
-    'maps': {**dict.fromkeys(['loggridw','loggridg','positive_roots'], bool),
+    'maps': {'map_frequency_norm':str, **dict.fromkeys(['loggridw','loggridg','positive_roots'], bool),
              **dict.fromkeys(['omi','omf','gami','gamf'], float), 'nr':int,'ni':int},
     'scan_input': {**dict.fromkeys(['scan_type','scan_style','ns','nres'], int),
                    **dict.fromkeys(['swi','swf','heating_gamma_ratio_max'], float),

@@ -17,7 +17,7 @@ handles every family merely because a filename contains `.mode` or `.eigen`.
 | Direct option=-1 | stdout | Labeled determinant/fields/moments/diagnostics; not a rectangular mode table |
 | Frequency map | `data/D/dispersion_O.map` | Five-column determinant grid; NumPy loadtxt |
 | Map candidates | `data/D/dispersion_O.roots` | Coordinates/root plus species parameters; NumPy loadtxt |
-| Repeated map | `dispersion_O_<scan-tag>.map/.roots` | Same schemas at each scanned state |
+| Repeated map | `dispersion_O_<scan-tag>.map/.roots` | Same schemas at each scanned state, with one `dispersion_O.index` per run |
 | Serial scan | `data/D/O_<parameter>_<range>.modeN` | Mode columns selected by flags; explicit sweep/contour reader |
 | 2D scan | `data/D/O_<parameter1>_<parameter2>.modeN` | Same mode schema, blank-separated outer blocks |
 | Scan tensors | `O_tensor_<parameter>_<range>.modeN` or 2D counterpart | Six independent complex chi components per species |
@@ -28,7 +28,7 @@ handles every family merely because a filename contains `.mode` or `.eigen`.
 | FPC debug | `O.eigen.modeMM`, `O.mom.modeMM` | Historical debug layouts; not scan mode schemas |
 | Radial option=5 | `data/D/O.modeN` and associated historical outputs | Radius-last experimental layouts; explicit custom parser |
 
-The integer scan tags scale/truncate coordinate values; they are not units and
+Outside option 4, integer scan tags scale/truncate coordinate values; they are not units and
 can collide for nearby endpoints. Treat numeric coordinate columns and matching
 input as authoritative. Use unique O/run directories and completed-file checks
 to avoid stale branches. `writeOut=.false.` does not prevent files or metadata.
@@ -59,6 +59,41 @@ sent there. Warnings emitted before log initialization also use stderr.
 <a id="maps-and-candidate-roots"></a>
 
 ## Maps and candidate roots
+
+<a id="map-scan-index"></a>
+
+### Option 4 scan index
+
+Option 4 replaces the truncated integer coordinate tags with
+`dispersion_O_<parameter>_<index>_<value>[_<value2>]`. The same stem takes
+the extensions `.map` and `.roots`. For example, the first two maps in the
+parallel firehose scan are
+
+```text
+dispersion_map_scan_parallel_firehose_kpar_000000_1.000000e-03.map
+dispersion_map_scan_parallel_firehose_kpar_000001_1.122018e-03.map
+```
+
+The six-digit index preserves scan order under alphabetical sorting, even
+for descending scans or identical rounded values. Option 4 maps every
+substep, from index zero through `ns*nres` inclusive. Both counts must be
+positive and their product must not exceed 999999.
+
+PLUME replaces `data/D/dispersion_O.index` at the start of the scan.
+The first line names the tab-separated columns. Each subsequent line
+records a pair after both files close, including an empty `.roots` file
+when no candidates were found. Use this list to exclude files left by
+earlier runs. Real columns carry 17 significant digits.
+
+| Columns | Meaning |
+|---|---|
+| `index` | Zero-based scan point |
+| `scan_value`, `scan_value_2` | Scanned coordinate in input units. For a vector scan (`k`), the two values are `kperp` and `kpar`, in filename order. Otherwise the second is `NaN`. The `theta` tag uses degrees and `k_fixed_theta` uses the signed magnitude. |
+| `kperp`, `kpar` | Actual wavevector components at the map evaluation |
+| `betap`, `alphS_1` | Reference parallel beta and species 1 temperature anisotropy |
+| `normalization`, `map_frequency_norm` | Wavevector and frequency window conventions |
+| `frequency_scale` | Multiplier from the map window to cyclotron units. It is unity for `omega_ref` and `legacy`, including automatic legacy windows. For `kpar_va`, divide both output frequency coordinates by this value to recover parallel Alfvén units. |
+| `map`, `roots` | Filenames relative to the index directory |
 
 <a id="map"></a>
 

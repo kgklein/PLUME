@@ -1,0 +1,63 @@
+! Parallel firehose search with frequency bounds in k_parallel v_A,ref units.
+&params
+ normalization='rho_ref'
+ betap=2.0
+ kperp=1.0E-5
+ kpar=1.0E-3
+ vtp=1.0E-4
+ nspec=2
+ nscan=1
+ option=4
+ nroot_max=1
+ use_map=.true.
+ writeOut=.true.
+ dataName='example'
+ outputName='map_scan_parallel_firehose'
+ collision_type=0
+ z_backend='faddeeva'
+ bessel_mode='adaptive'
+/
+
+&species_1
+ tauS=1.0
+ muS=1.0
+ alphS=0.3
+ Qs=1.0
+ Ds=1.0
+ vvS=0.0
+/
+
+&species_2
+ tauS=1.0
+ muS=1836.0
+ alphS=1.0
+ Qs=-1.0
+ Ds=1.0
+ vvS=0.0
+/
+
+&scan_input_1
+ scan_style=0
+ scan_type=1
+ swi=1.0E-3
+ swf=1.0E0
+ swlog=.true.
+ ns=60
+ nres=1
+ heating=.false.
+ eigen=.false.
+ tensor=.false.
+/
+
+&maps
+ map_frequency_norm='kpar_va'
+ loggridw=.false.
+ loggridg=.false.
+ omi=-3.0
+ omf=3.0
+ gami=-3.0
+ gamf=0.5
+ positive_roots=.true.
+ nr=128
+ ni=128
+/
