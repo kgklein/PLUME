@@ -10,7 +10,7 @@
 !=============================================================================!
 !=============================================================================!
 module disprels
-  use vars, only: emit_warning
+  use vars, only: emit_warning, path_buffer
   use plasma_z_backend, only: zetout
   !! Dispersion relation function and associated eigenfunction and minimization
   !! calculations.
@@ -77,7 +77,7 @@ module disprels
       logical, parameter :: outmap=.true.
       !!Output ASCII map file.
       
-      character(100) :: mapName
+      character(path_buffer) :: mapName
       !!Output file name.
       
       integer, dimension(1:2,1:numroots) :: iroots
@@ -687,7 +687,7 @@ subroutine map_scan
   integer :: iq
   !! species index
   
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for I/O identification.
     
   real :: diff
@@ -886,13 +886,13 @@ subroutine om_scan(is)
   integer :: jj
   !! Parameter step index.
 
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for identifying output files.
 
-  character(150) :: writeName
+  character(path_buffer) :: writeName
   !! Full output name.
 
-  character(150) :: tensorName
+  character(path_buffer) :: tensorName
   !! Output name for susceptibility tensor.
   
   character(100)  :: fmt
@@ -1319,13 +1319,13 @@ subroutine om_double_scan
   integer :: iq
   !! species index
 
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for identifying output files.
 
-  character(150) :: writeName
+  character(path_buffer) :: writeName
   !! Full output name.
 
-  character(150) :: tensorName
+  character(path_buffer) :: tensorName
   !! Output name for susceptibility tensor.
   
   character(100)  :: fmt
@@ -1897,10 +1897,10 @@ subroutine radial_scan
   integer :: ik
   !!Secondary wavevector index.
   
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for identifying output files.
 
-  character(150) :: writeName
+  character(path_buffer) :: writeName
   !! Full output name.
   
   character(100)  :: fmt
@@ -2917,7 +2917,7 @@ subroutine set_map_pointers(outName,diff,diff2)
   real :: diff2
   !!Suplemental spacing for scanned parameter.
 
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for I/O identification.
 
   !Local
@@ -3161,10 +3161,10 @@ subroutine get_out_name(outName,tensorName,fmt,fmt_tnsr,out_type,is,diff,diff2)
   implicit none
 
   !Passed
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for I/O identification.
 
-  character(150) :: tensorName
+  character(path_buffer) :: tensorName
   !! String for Susceptability output.
 
   character (100) :: fmt
@@ -3543,10 +3543,10 @@ subroutine get_double_out_name(outName,tensorName,fmt,fmt_tnsr,out_type,diff)
   implicit none
   !Passed
 
-  character(150) :: outName
+  character(path_buffer) :: outName
   !! String for I/O identification.
 
-  character(150) :: tensorName
+  character(path_buffer) :: tensorName
   !! String for Susceptability output.
 
   character (100) :: fmt

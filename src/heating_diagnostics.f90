@@ -110,7 +110,7 @@ contains
     !! Prevent a stale companion from a previous run being mistaken for new data.
     integer :: u
     logical :: exists
-    character(300) :: path
+    character(:), allocatable :: path
     record_count=0;output_started=.false.
     if (option/=-1 .and. option/=1 .and. option/=2) return
     path=energy_path()
@@ -121,7 +121,7 @@ contains
   end subroutine
 
   function energy_path() result(path)
-    character(300) :: path
+    character(:), allocatable :: path
     path='data/'//trim(dataName)//'/'//trim(outputName)//'.energy'
   end function
 
@@ -163,7 +163,7 @@ contains
     logical,intent(in),optional :: record_parameters
     logical :: with_parameters
     character(*),intent(in) :: source
-    character(300) :: path,mode_file
+    character(:), allocatable :: path,mode_file
     character(30) :: index_text
     integer :: u,j,c
     if (heating_convention/='corrected') return
