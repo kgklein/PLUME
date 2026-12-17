@@ -10,7 +10,7 @@ module scan_support
   private
   public :: scan_frame, wavevector_scan, validate_scan_inputs, prepare_scan_start
   public :: initialize_scan_frame, scan_coordinates, check_scan_kpar, refine_scan_point
-  public :: warn_unsupported_parallel
+  public :: warn_unsupported_parallel, parallel_frequency_scale
   public :: parameter_scan_workflow, parameter_scan_state, capture_scan_state, apply_parameter_point
   logical, save :: warned_parallel=.false.
   logical, save :: warned_scan_charge=.false.,warned_scan_current=.false.,warned_scan_frame=.false.
@@ -52,6 +52,22 @@ contains
     wavevector_scan=(s%style_s==0 .and. s%type_s>=0 .and. s%type_s<=1) .or. &
          (s%style_s==-1 .and. s%type_s>=0 .and. s%type_s<=2)
   end function
+
+  real function parallel_frequency_scale() result(scale)
+    !! k_parallel v_A,ref / Omega_ref = k_parallel d_ref at the current scan point.
+    real :: ratio_squared
+    if (.not.ieee_is_finite(kpar) .or. kpar<=0.) &
+         error stop 'ERROR: kpar_va requires finite positive kpar at every scan point.'
+    scale=kpar
+    if (normalization=='rho_ref') then
+       ratio_squared=betap*spec(1)%alph_s
+       if (.not.ieee_is_finite(ratio_squared) .or. ratio_squared<=0.) &
+            error stop 'ERROR: kpar_va requires finite positive betap * species_1 alphS.'
+       scale=kpar/sqrt(ratio_squared)
+    endif
+    if (.not.ieee_is_finite(scale) .or. scale<=0.) &
+         error stop 'ERROR: kpar_va frequency scale must be finite and positive.'
+  end function parallel_frequency_scale
 
   subroutine check_scan_kpar()
     call warn_unsupported_parallel(kperp)
@@ -343,6 +359,13 @@ contains
     integer :: s,i,j,steps
     logical :: both_wave,cartesian,polar,requested_heat
     if (option==2 .and. nscan/=2) error stop 'ERROR: two-dimensional scans require nscan=2.'
+    if (option==4) then
+       if (nscan/=1) error stop 'ERROR: option 4 requires one scan.'
+       if (scan(1)%n_scan<=0 .or. scan(1)%n_res<=0) error stop 'ERROR: option 4 requires positive ns and nres.'
+       ! Validate before multiplying or preflighting the wavevector trajectory.
+       if (scan(1)%n_scan>999999/scan(1)%n_res) &
+            error stop 'ERROR: option 4 six-digit scan index requires ns*nres <= 999999.'
+    endif
     if (parameter_scan_workflow()) then
        call validate_parameter_workflow()
        return

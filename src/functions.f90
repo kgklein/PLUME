@@ -288,13 +288,24 @@ end subroutine read_map_input
   !! complex frequency solution space.
 
   use vars, only: loggridw,loggridg,omi,omf
-  use vars, only: gami,gamf,positive_roots,nr,ni
+  use vars, only: gami,gamf,positive_roots,nr,ni,map_frequency_norm
   implicit none
 
   nameList /maps/ loggridw,loggridg,omi,omf,gami,gamf,&
-       positive_roots,nr,ni
+       positive_roots,nr,ni,map_frequency_norm
 
+      map_frequency_norm='legacy'
       read (unit=unit, nml=maps)
+      select case (map_frequency_norm)
+      case ('legacy')
+      case ('omega_ref','kpar_va')
+         if (loggridw .or. loggridg) &
+              error stop 'ERROR: omega_ref and kpar_va require linear frequency grids (loggridw=loggridg=.false.).'
+         if (nr<=0 .or. ni<=0) error stop 'ERROR: linear frequency maps require positive nr and ni.'
+      case default
+         write(*,'(2a)') 'ERROR: unknown map_frequency_norm: ',trim(map_frequency_norm)
+         error stop 'Expected legacy, omega_ref or kpar_va.'
+      end select
       if (loggridw .or. loggridg) then
          block
             character(2048) :: warning_text

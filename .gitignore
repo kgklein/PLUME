@@ -39,6 +39,7 @@ __pycache__
 
 !inputs/example/mixed_scan_*.in
 !inputs/example/fully_cold_scan.in
+!inputs/example/map_scan_parallel_firehose.in
 
 !inputs/example/mixed_fields_*.in
 !inputs/example/cold_fields_*.in
