@@ -496,13 +496,13 @@ Cold susceptibilities were evaluated by disp_mixed in native d_ref units.</p></t
                </tr>
 			   <tr>
                  <td><a href='../proc/evaluate.html'>evaluate</a></td>
-                 <td><a href='../module/adaptive_kinetic.html'>adaptive_kinetic</a></td>
+                 <td><a href='../module/kinetic_core.html'>kinetic_core</a></td>
                  <td>Subroutine</td>
                  <td></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/evaluate~2.html'>evaluate</a></td>
-                 <td><a href='../module/kinetic_core.html'>kinetic_core</a></td>
+                 <td><a href='../module/adaptive_kinetic.html'>adaptive_kinetic</a></td>
                  <td>Subroutine</td>
                  <td></td>
                </tr>
@@ -550,13 +550,13 @@ Cold susceptibilities were evaluated by disp_mixed in native d_ref units.</p></t
                </tr>
 			   <tr>
                  <td><a href='../proc/finite.html'>finite</a></td>
-                 <td><a href='../module/electromagnetic_fields.html'>electromagnetic_fields</a></td>
+                 <td><a href='../module/species_moments.html'>species_moments</a></td>
                  <td>Function</td>
                  <td></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/finite~2.html'>finite</a></td>
-                 <td><a href='../module/species_moments.html'>species_moments</a></td>
+                 <td><a href='../module/electromagnetic_fields.html'>electromagnetic_fields</a></td>
                  <td>Function</td>
                  <td></td>
                </tr>
@@ -595,8 +595,7 @@ k_1|=swf</p></td>
                  <td><a href='../proc/get_runname.html'>get_runname</a></td>
                  <td><a href='../module/functions.html'>functions</a></td>
                  <td>Subroutine</td>
-                 <td><p>Get runname for output files from input argument
-by trimming '.in'.</p></td>
+                 <td><p>Read the complete input path, including the .in extension.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/get_unused_unit.html'>get_unused_unit</a></td>
@@ -1775,18 +1774,18 @@ another population. Warn once for each condition, without modifying inputs.</p><
 </a>
 </g>
 </g>
-<!-- proc~evaluate -->
-<g id="call~~graph~~CallGraph_node64" class="node">
-<title>proc~evaluate</title>
-<g id="a_call~~graph~~CallGraph_node64"><a xlink:href="../proc/evaluate.html" xlink:title="evaluate">
+<!-- proc~evaluate~2 -->
+<g id="call~~graph~~CallGraph_node65" class="node">
+<title>proc~evaluate~2</title>
+<g id="a_call~~graph~~CallGraph_node65"><a xlink:href="../proc/evaluate~2.html" xlink:title="evaluate">
 <polygon fill="#d9534f" stroke="#d9534f" points="2000.97,-3035.27 1942.95,-3035.27 1942.95,-3011 2000.97,-3011 2000.97,-3035.27"/>
 <text xml:space="preserve" text-anchor="middle" x="1971.96" y="-3019.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">evaluate</text>
 </a>
 </g>
 </g>
-<!-- proc~calc_chi_adaptive&#45;&gt;proc~evaluate -->
+<!-- proc~calc_chi_adaptive&#45;&gt;proc~evaluate~2 -->
 <g id="call~~graph~~CallGraph_edge36" class="edge">
-<title>proc~calc_chi_adaptive&#45;&gt;proc~evaluate</title>
+<title>proc~calc_chi_adaptive&#45;&gt;proc~evaluate~2</title>
 <path fill="none" stroke="#000000" d="M1830.52,-3023.14C1862.29,-3023.14 1902.16,-3023.14 1931.3,-3023.14"/>
 <polygon fill="#000000" stroke="#000000" points="1931.17,-3026.64 1941.17,-3023.14 1931.17,-3019.64 1931.17,-3026.64"/>
 </g>
@@ -1823,18 +1822,18 @@ another population. Warn once for each condition, without modifying inputs.</p><
 </a>
 </g>
 </g>
-<!-- proc~evaluate~2 -->
-<g id="call~~graph~~CallGraph_node65" class="node">
-<title>proc~evaluate~2</title>
-<g id="a_call~~graph~~CallGraph_node65"><a xlink:href="../proc/evaluate~2.html" xlink:title="evaluate">
+<!-- proc~evaluate -->
+<g id="call~~graph~~CallGraph_node64" class="node">
+<title>proc~evaluate</title>
+<g id="a_call~~graph~~CallGraph_node64"><a xlink:href="../proc/evaluate.html" xlink:title="evaluate">
 <polygon fill="#d9534f" stroke="#d9534f" points="1806.08,-2221.27 1748.06,-2221.27 1748.06,-2197 1806.08,-2197 1806.08,-2221.27"/>
 <text xml:space="preserve" text-anchor="middle" x="1777.07" y="-2205.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">evaluate</text>
 </a>
 </g>
 </g>
-<!-- proc~calc_chi_kinetic&#45;&gt;proc~evaluate~2 -->
+<!-- proc~calc_chi_kinetic&#45;&gt;proc~evaluate -->
 <g id="call~~graph~~CallGraph_edge38" class="edge">
-<title>proc~calc_chi_kinetic&#45;&gt;proc~evaluate~2</title>
+<title>proc~calc_chi_kinetic&#45;&gt;proc~evaluate</title>
 <path fill="none" stroke="#000000" d="M1629.58,-2209.14C1662.27,-2209.14 1705.44,-2209.14 1736.44,-2209.14"/>
 <polygon fill="#000000" stroke="#000000" points="1736.16,-2212.64 1746.16,-2209.14 1736.16,-2205.64 1736.16,-2212.64"/>
 </g>
@@ -1868,18 +1867,18 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M1448.91,-1314.3C1472.88,-1319.36 1500.62,-1325.21 1524.46,-1330.24"/>
 <polygon fill="#000000" stroke="#000000" points="1523.47,-1333.61 1533.98,-1332.25 1524.91,-1326.76 1523.47,-1333.61"/>
 </g>
-<!-- proc~finite~2 -->
-<g id="call~~graph~~CallGraph_node75" class="node">
-<title>proc~finite~2</title>
-<g id="a_call~~graph~~CallGraph_node75"><a xlink:href="../proc/finite~2.html" xlink:title="finite">
+<!-- proc~finite -->
+<g id="call~~graph~~CallGraph_node73" class="node">
+<title>proc~finite</title>
+<g id="a_call~~graph~~CallGraph_node73"><a xlink:href="../proc/finite.html" xlink:title="finite">
 <polygon fill="#d94e8f" stroke="#d94e8f" points="1804.07,-1354.27 1750.07,-1354.27 1750.07,-1330 1804.07,-1330 1804.07,-1354.27"/>
 <text xml:space="preserve" text-anchor="middle" x="1777.07" y="-1338.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">finite</text>
 </a>
 </g>
 </g>
-<!-- proc~calc_cold_moments&#45;&gt;proc~finite~2 -->
+<!-- proc~calc_cold_moments&#45;&gt;proc~finite -->
 <g id="call~~graph~~CallGraph_edge41" class="edge">
-<title>proc~calc_cold_moments&#45;&gt;proc~finite~2</title>
+<title>proc~calc_cold_moments&#45;&gt;proc~finite</title>
 <path fill="none" stroke="#000000" d="M1407.16,-1289.52C1427.11,-1274.57 1463.03,-1250.5 1498.41,-1241.14 1570.06,-1222.17 1596.06,-1214.37 1665.18,-1241.14 1706.34,-1257.07 1741.61,-1296.18 1760.74,-1320.79"/>
 <polygon fill="#000000" stroke="#000000" points="1757.76,-1322.65 1766.57,-1328.53 1763.35,-1318.44 1757.76,-1322.65"/>
 </g>
@@ -2081,18 +2080,18 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M1038.42,-1530.55C1068.16,-1525.51 1107.42,-1518.86 1139.1,-1513.5"/>
 <polygon fill="#000000" stroke="#000000" points="1139.63,-1516.96 1148.91,-1511.84 1138.46,-1510.05 1139.63,-1516.96"/>
 </g>
-<!-- proc~finite -->
-<g id="call~~graph~~CallGraph_node73" class="node">
-<title>proc~finite</title>
-<g id="a_call~~graph~~CallGraph_node73"><a xlink:href="../proc/finite.html" xlink:title="finite">
+<!-- proc~finite~2 -->
+<g id="call~~graph~~CallGraph_node75" class="node">
+<title>proc~finite~2</title>
+<g id="a_call~~graph~~CallGraph_node75"><a xlink:href="../proc/finite~2.html" xlink:title="finite">
 <polygon fill="#d94e8f" stroke="#d94e8f" points="1417.28,-1514.27 1363.28,-1514.27 1363.28,-1490 1417.28,-1490 1417.28,-1514.27"/>
 <text xml:space="preserve" text-anchor="middle" x="1390.28" y="-1498.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">finite</text>
 </a>
 </g>
 </g>
-<!-- proc~calc_em_eigen&#45;&gt;proc~finite -->
+<!-- proc~calc_em_eigen&#45;&gt;proc~finite~2 -->
 <g id="call~~graph~~CallGraph_edge54" class="edge">
-<title>proc~calc_em_eigen&#45;&gt;proc~finite</title>
+<title>proc~calc_em_eigen&#45;&gt;proc~finite~2</title>
 <path fill="none" stroke="#000000" d="M1038.25,-1526.54C1049.79,-1522.72 1061.96,-1517.93 1072.62,-1512.14 1090.67,-1502.32 1089.24,-1489.97 1108.62,-1483.14 1191.61,-1453.87 1296.81,-1475.21 1351.84,-1490.42"/>
 <polygon fill="#000000" stroke="#000000" points="1350.77,-1493.75 1361.34,-1493.14 1352.69,-1487.02 1350.77,-1493.75"/>
 </g>
@@ -2126,9 +2125,9 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M1240.63,-1513.31C1274.32,-1520.3 1320.15,-1529.8 1351.98,-1536.4"/>
 <polygon fill="#000000" stroke="#000000" points="1351.04,-1539.78 1361.54,-1538.38 1352.46,-1532.93 1351.04,-1539.78"/>
 </g>
-<!-- proc~calc_em_fields&#45;&gt;proc~finite -->
+<!-- proc~calc_em_fields&#45;&gt;proc~finite~2 -->
 <g id="call~~graph~~CallGraph_edge57" class="edge">
-<title>proc~calc_em_fields&#45;&gt;proc~finite</title>
+<title>proc~calc_em_fields&#45;&gt;proc~finite~2</title>
 <path fill="none" stroke="#000000" d="M1240.63,-1503.68C1274.17,-1503.33 1319.75,-1502.86 1351.56,-1502.53"/>
 <polygon fill="#000000" stroke="#000000" points="1351.55,-1506.03 1361.51,-1502.42 1351.48,-1499.03 1351.55,-1506.03"/>
 </g>
@@ -2195,9 +2194,9 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M1448.14,-1371.53C1472.33,-1366.17 1500.46,-1359.94 1524.58,-1354.59"/>
 <polygon fill="#000000" stroke="#000000" points="1525.22,-1358.04 1534.23,-1352.45 1523.71,-1351.2 1525.22,-1358.04"/>
 </g>
-<!-- proc~calc_kinetic_moments&#45;&gt;proc~finite~2 -->
+<!-- proc~calc_kinetic_moments&#45;&gt;proc~finite -->
 <g id="call~~graph~~CallGraph_edge64" class="edge">
-<title>proc~calc_kinetic_moments&#45;&gt;proc~finite~2</title>
+<title>proc~calc_kinetic_moments&#45;&gt;proc~finite</title>
 <path fill="none" stroke="#000000" d="M1436.7,-1396.67C1491.73,-1409.79 1586.79,-1425.85 1665.18,-1405.14 1697.29,-1396.65 1729.85,-1376.47 1751.3,-1361.22"/>
 <polygon fill="#000000" stroke="#000000" points="1753.1,-1364.24 1759.11,-1355.52 1748.97,-1358.59 1753.1,-1364.24"/>
 </g>
@@ -2258,9 +2257,9 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M1257.15,-1411.53C1276.25,-1407.57 1297.53,-1403.16 1317.34,-1399.05"/>
 <polygon fill="#000000" stroke="#000000" points="1317.92,-1402.51 1327,-1397.05 1316.5,-1395.65 1317.92,-1402.51"/>
 </g>
-<!-- proc~calc_species_moments&#45;&gt;proc~finite~2 -->
+<!-- proc~calc_species_moments&#45;&gt;proc~finite -->
 <g id="call~~graph~~CallGraph_edge73" class="edge">
-<title>proc~calc_species_moments&#45;&gt;proc~finite~2</title>
+<title>proc~calc_species_moments&#45;&gt;proc~finite</title>
 <path fill="none" stroke="#000000" d="M1262.67,-1426.43C1382.93,-1430.25 1628.08,-1436.36 1665.18,-1424.14 1701.79,-1412.07 1736.21,-1382.75 1756.71,-1362.65"/>
 <polygon fill="#000000" stroke="#000000" points="1759,-1365.31 1763.55,-1355.75 1754.02,-1360.39 1759,-1365.31"/>
 </g>
@@ -3149,9 +3148,9 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M2192.5,-2180.17C2242.15,-2183.83 2326.22,-2190.04 2384.64,-2194.35"/>
 <polygon fill="#000000" stroke="#000000" points="2384.22,-2197.83 2394.45,-2195.07 2384.73,-2190.85 2384.22,-2197.83"/>
 </g>
-<!-- proc~end_arithmetic&#45;&gt;proc~finite~2 -->
+<!-- proc~end_arithmetic&#45;&gt;proc~finite -->
 <g id="call~~graph~~CallGraph_edge160" class="edge">
-<title>proc~end_arithmetic&#45;&gt;proc~finite~2</title>
+<title>proc~end_arithmetic&#45;&gt;proc~finite</title>
 <path fill="none" stroke="#000000" d="M1628.11,-1342.14C1661.65,-1342.14 1706.8,-1342.14 1738.38,-1342.14"/>
 <polygon fill="#000000" stroke="#000000" points="1738.24,-1345.64 1748.24,-1342.14 1738.24,-1338.64 1738.24,-1345.64"/>
 </g>
@@ -4586,9 +4585,9 @@ another population. Warn once for each condition, without modifying inputs.</p><
 <path fill="none" stroke="#000000" d="M600.89,-2539.74C623.04,-2517.47 668.16,-2468.25 689.58,-2417.14 731.27,-2317.66 691.91,-2279.6 725.58,-2177.14 740.23,-2132.55 768.15,-2085.19 785.34,-2058.28"/>
 <polygon fill="#000000" stroke="#000000" points="788.22,-2060.26 790.74,-2049.97 782.35,-2056.45 788.22,-2060.26"/>
 </g>
-<!-- proc~validate&#45;&gt;proc~finite~2 -->
+<!-- proc~validate&#45;&gt;proc~finite -->
 <g id="call~~graph~~CallGraph_edge323" class="edge">
-<title>proc~validate&#45;&gt;proc~finite~2</title>
+<title>proc~validate&#45;&gt;proc~finite</title>
 <path fill="none" stroke="#000000" d="M1609.11,-1269.36C1625.46,-1274.12 1646.79,-1280.8 1665.18,-1288.14 1691.84,-1298.77 1720.99,-1313.07 1742.71,-1324.29"/>
 <polygon fill="#000000" stroke="#000000" points="1740.9,-1327.29 1751.39,-1328.82 1744.14,-1321.09 1740.9,-1327.29"/>
 </g>

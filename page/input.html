@@ -308,19 +308,28 @@ The first species is the reference.</p>
 <td>See <a href="output.html#warning-output">warning output</a></td>
 </tr>
 <tr>
-<td><a id="param-dataname"></a><code>dataName</code> (character(100))</td>
+<td><a id="param-dataname"></a><code>dataName</code> (character, up to 4096 characters)</td>
 <td><strong>No safe default</strong></td>
 <td>Subdirectory under data/ for output. Units: path. Values: existing relative data subdirectory.</td>
 <td><a href="https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in">adaptive_bessel.in</a></td>
 </tr>
 <tr>
-<td><a id="param-outputname"></a><code>outputName</code> (character(100))</td>
+<td><a id="param-outputname"></a><code>outputName</code> (character, up to 4096 characters)</td>
 <td><strong>No safe default</strong></td>
 <td>Common prefix for mode/maps/metadata outputs. Units: filename component. Values: output basename.</td>
 <td><a href="https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in">adaptive_bessel.in</a></td>
 </tr>
 </tbody>
 </table>
+<h3>File paths</h3>
+<p>Pass the full or relative path to the <code>.in</code> file on the command line.
+PLUME reads this path at its supplied length and writes a scratch file beside the input file.
+The input directory must be writable.</p>
+<p>Create the output directory before running PLUME. For example, <code>dataName='runs/case01'</code>
+and <code>outputName='wave'</code> place the dispersion map at <code>data/runs/case01/dispersion_wave.map</code>.
+The 4096-character limit applies separately to <code>dataName</code>, <code>outputName</code>, and the radial
+model prefix <code>modelName</code>. Filesystem limits apply to each component and the complete
+path, including any prefixes and suffixes PLUME adds.</p>
 <p><a id="species-species_n"></a></p>
 <h2>Species: &amp;species_N</h2>
 <p>Supply six fields for every indexed population. <code>tauS=0</code> selects cold only in d_ref; any positive value remains kinetic. Species ordering is never changed automatically.</p>
@@ -712,7 +721,7 @@ The first species is the reference.</p>
 <td>Experimental; no primary input</td>
 </tr>
 <tr>
-<td><a id="param-modelname"></a><code>modelName</code> (character(100))</td>
+<td><a id="param-modelname"></a><code>modelName</code> (character, up to 4096 characters)</td>
 <td><strong>No safe default</strong></td>
 <td>Prefix of &lt;modelName&gt;0.rad globals and &lt;modelName&gt;s.rad species tables. Units: path. Values: valid input model basename/path.</td>
 <td>Option5. Global rows radius,beta,vtp; species rows radius,tau,mu,alpha,Q,D,U.</td>

@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.1% of total for procedures.">11 statements</a>
+                 title=" 0.2% of total for procedures.">13 statements</a>
             </li>
 
         </ul>
@@ -155,8 +155,7 @@
 </h2>
     
 
-    <p>Get runname for output files from input argument
-by trimming '.in'.</p>
+    <p>Read the complete input path, including the .in extension.</p>
 
 
     <h3>Arguments</h3>
@@ -173,16 +172,16 @@ by trimming '.in'.</p>
         <tr>
             <td>
               <span class="anchor" id="variable-runname~2"></span>
-              character(len=100),
+              character(len=:),
             </td>
-<td>intent(out)</td>
+<td>intent(out),</td>
               <td></td>            <td>
-              
+              allocatable
             </td>
             <td>::</td>
             <td><strong>runname</strong></td>
             <td>
-                <p>Argument trimmed of '.in' string.</p>
+                
             </td>
         </tr>
     </tbody>

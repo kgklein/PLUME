@@ -212,11 +212,11 @@ from the historical calc_eigen/FPC and the root/dispersion implementation.</p>
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='heating_energy.html'>heating_energy</a></li>
-                  <li class="list-inline-item"><a href='vars.html'>vars</a></li>
-                  <li class="list-inline-item"><a href='species_moments.html'>species_moments</a></li>
-                  <li class="list-inline-item"><a href='electromagnetic_fields.html'>electromagnetic_fields</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/ieee_arithmetic'>ieee_arithmetic</a></li>
+                  <li class="list-inline-item"><a href='electromagnetic_fields.html'>electromagnetic_fields</a></li>
+                  <li class="list-inline-item"><a href='species_moments.html'>species_moments</a></li>
                   <li class="list-inline-item"><a href='heating_response.html'>heating_response</a></li>
+                  <li class="list-inline-item"><a href='vars.html'>vars</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -1030,7 +1030,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~3"></span>
+              <span class="anchor" id="variable-w~8"></span>
               complex
             </td>
 <td></td>
@@ -1073,7 +1073,7 @@ modules which it uses.
     <em>None</em>
     <h4>
     Return Value
-    <small>character(len=300)</small>
+    <small>character(len=:), allocatable</small>
     </h4>
     
 
@@ -1120,7 +1120,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mode~4"></span>
+              <span class="anchor" id="variable-mode~2"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1135,7 +1135,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-beta"></span>
+              <span class="anchor" id="variable-beta~3"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1150,7 +1150,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~3"></span>
+              <span class="anchor" id="variable-velocity~9"></span>
               real,
             </td>
 <td>intent(in)</td>
@@ -1195,7 +1195,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-physical"></span>
+              <span class="anchor" id="variable-physical~2"></span>
               type(<a href='../type/specie.html'>specie</a>),
             </td>
 <td>intent(out)</td>
@@ -1210,7 +1210,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~4"></span>
+              <span class="anchor" id="variable-a~9"></span>
               real,
             </td>
 <td>intent(out)</td>
@@ -1225,7 +1225,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kpar_d~2"></span>
+              <span class="anchor" id="variable-kpar_d~6"></span>
               real,
             </td>
 <td>intent(out)</td>
@@ -1240,7 +1240,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp_d~2"></span>
+              <span class="anchor" id="variable-kperp_d~6"></span>
               real,
             </td>
 <td>intent(out)</td>
@@ -1255,7 +1255,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~7"></span>
+              <span class="anchor" id="variable-ierr~15"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1295,7 +1295,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~4"></span>
+              <span class="anchor" id="variable-w~9"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1310,7 +1310,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-e~2"></span>
+              <span class="anchor" id="variable-e~9"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1325,7 +1325,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b~2"></span>
+              <span class="anchor" id="variable-b~5"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1340,7 +1340,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-velocity~4"></span>
+              <span class="anchor" id="variable-velocity~10"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1355,7 +1355,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-density~2"></span>
+              <span class="anchor" id="variable-density~6"></span>
               complex,
             </td>
 <td>intent(out)</td>
@@ -1400,7 +1400,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-r~3"></span>
+              <span class="anchor" id="variable-r"></span>
               type(<a href='../type/heating_result.html'>heating_result</a>),
             </td>
 <td>intent(out)</td>
@@ -1430,7 +1430,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bessel~2"></span>
+              <span class="anchor" id="variable-bessel~5"></span>
               procedure(<a href='../interface/bessel_callback.html'>bessel_callback</a>)
             </td>
 <td></td>
@@ -1445,7 +1445,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-zet_in~2"></span>
+              <span class="anchor" id="variable-zet_in~5"></span>
               procedure(<a href='../interface/z_callback.html'>z_callback</a>)
             </td>
 <td></td>
@@ -1500,7 +1500,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-r~4"></span>
+              <span class="anchor" id="variable-r~2"></span>
               type(<a href='../type/heating_result.html'>heating_result</a>),
             </td>
 <td>intent(out)</td>
@@ -1515,7 +1515,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~3"></span>
+              <span class="anchor" id="variable-status~7"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1693,7 +1693,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-r~5"></span>
+              <span class="anchor" id="variable-r~3"></span>
               type(<a href='../type/heating_result.html'>heating_result</a>),
             </td>
 <td>intent(in)</td>
@@ -1708,7 +1708,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~5"></span>
+              <span class="anchor" id="variable-w~10"></span>
               complex,
             </td>
 <td>intent(in)</td>
@@ -1783,7 +1783,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mode~5"></span>
+              <span class="anchor" id="variable-mode~3"></span>
               integer,
             </td>
 <td>intent(in)</td>

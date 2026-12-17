@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 1.1% of total for procedures.">89 statements</a>
+                 title=" 1.1% of total for procedures.">90 statements</a>
             </li>
 
         </ul>
@@ -171,10 +171,10 @@
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='../module/scan_support.html'>scan_support</a></li>
-                  <li class="list-inline-item"><a href='../module/heating_diagnostics.html'>heating_diagnostics</a></li>
-                  <li class="list-inline-item"><a href='../module/vars.html'>vars</a></li>
                   <li class="list-inline-item"><a href='../module/adaptive_kinetic.html'>adaptive_kinetic</a></li>
+                  <li class="list-inline-item"><a href='../module/vars.html'>vars</a></li>
+                  <li class="list-inline-item"><a href='../module/heating_diagnostics.html'>heating_diagnostics</a></li>
+                  <li class="list-inline-item"><a href='../module/scan_support.html'>scan_support</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -1433,24 +1433,24 @@ implementation in a submodule of an interface in a parent module.
       <td></td>
     </tr>
 
-              <tr id="variable-betap~2">
-      <td><a href="#variable-betap~2">betap</a></td>
+              <tr id="variable-betap">
+      <td><a href="#variable-betap">betap</a></td>
       <td>real</td>
       <td>None</td>
       <td><p>Reference Species Parallel Thermal-to-Magnetic Pressure Ratio.
 8 pi n_ref T_ref,par/B^2</p></td>
     </tr>
 
-              <tr id="variable-kperp~5">
-      <td><a href="#variable-kperp~5">kperp</a></td>
+              <tr id="variable-kperp~7">
+      <td><a href="#variable-kperp~7">kperp</a></td>
       <td>real</td>
       <td>None</td>
       <td><p>Wavenumber perpendicular to B0, in the selected input length units.
 rho_ref uses v_tperp,ref/|Omega_ref|; d_ref uses c/omega_p,ref.</p></td>
     </tr>
 
-              <tr id="variable-kpar~6">
-      <td><a href="#variable-kpar~6">kpar</a></td>
+              <tr id="variable-kpar~11">
+      <td><a href="#variable-kpar~11">kpar</a></td>
       <td>real</td>
       <td>None</td>
       <td><p>Wavenumber parallel to B0, in the selected input length units.</p></td>
@@ -1521,8 +1521,8 @@ F-&gt; Read nroot_max initial guesses for complex frequency solutions.
     Guesses determined by &amp;guess_N lists in </em>.in file.</p></td>
     </tr>
 
-              <tr id="variable-low_n~2">
-      <td><a href="#variable-low_n~2">low_n</a></td>
+              <tr id="variable-low_n">
+      <td><a href="#variable-low_n">low_n</a></td>
       <td>logical</td>
       <td>.true.</td>
       <td><p>Toggle on low-n susceptibility suplementary calculation.</p></td>
@@ -1555,14 +1555,14 @@ Kn^{-1} = n_0 \sigma \rho_{ref}</p></td>
 
               <tr id="variable-dataname">
       <td><a href="#variable-dataname">dataName</a></td>
-      <td>character(len=100)</td>
+      <td>character(len=path_limit+1)</td>
       <td>None</td>
       <td><p>Data Subdirectory where output is stored.</p></td>
     </tr>
 
               <tr id="variable-outputname">
       <td><a href="#variable-outputname">outputName</a></td>
-      <td>character(len=100)</td>
+      <td>character(len=path_limit+1)</td>
       <td>None</td>
       <td><p>Common name string for output files.</p></td>
     </tr>

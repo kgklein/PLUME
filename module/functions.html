@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 8.1% of total for modules and submodules.">685 statements</a>
+                 title=" 8.1% of total for modules and submodules.">684 statements</a>
             </li>
 
         </ul>
@@ -131,8 +131,8 @@
       </a>
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/functions.html#variable-is~13">is</a>
-            <a class="list-group-item" href="../module/functions.html#variable-unit~3">unit</a>
+            <a class="list-group-item" href="../module/functions.html#variable-is~17">is</a>
+            <a class="list-group-item" href="../module/functions.html#variable-unit">unit</a>
             <a class="list-group-item" href="../module/functions.html#variable-stdout_unit">stdout_unit</a>
             <a class="list-group-item" href="../module/functions.html#variable-input_unit_no">input_unit_no</a>
             <a class="list-group-item" href="../module/functions.html#variable-error_unit_no">error_unit_no</a>
@@ -519,7 +519,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~13"></span>
+              <span class="anchor" id="variable-is~17"></span>
               integer,
             </td>
               <td>private</td>
@@ -536,7 +536,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-unit~3"></span>
+              <span class="anchor" id="variable-unit"></span>
               integer,
             </td>
               <td>private</td>
@@ -605,11 +605,11 @@ parameter
         <tr>
             <td>
               <span class="anchor" id="variable-runname"></span>
-              character(len=100),
+              character(len=:),
             </td>
-              <td>private</td>
+              <td>private,</td>
             <td>
-              
+              allocatable
             </td>
             <td>::</td>
             <td><strong>runname</strong></td>
@@ -776,7 +776,7 @@ $ ./plume.e example.in</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~15"></span>
+              <span class="anchor" id="variable-is~19"></span>
               integer
             </td>
 <td></td>
@@ -858,7 +858,7 @@ $ ./plume.e example.in</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~17"></span>
+              <span class="anchor" id="variable-is~21"></span>
               integer
             </td>
 <td></td>
@@ -912,7 +912,7 @@ $ ./plume.e example.in</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~19"></span>
+              <span class="anchor" id="variable-is~23"></span>
               integer
             </td>
 <td></td>
@@ -1062,8 +1062,7 @@ for 2D scan over <script type="math/tex">|k|</script> and <script type="math/tex
 </h3></div>
     <div class="card-body">
           
-  <p>Get runname for output files from input argument
-by trimming '.in'.</p>
+  <p>Read the complete input path, including the .in extension.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1079,16 +1078,16 @@ by trimming '.in'.</p>
         <tr>
             <td>
               <span class="anchor" id="variable-runname~2"></span>
-              character(len=100),
+              character(len=:),
             </td>
-<td>intent(out)</td>
+<td>intent(out),</td>
               <td></td>            <td>
-              
+              allocatable
             </td>
             <td>::</td>
             <td><strong>runname</strong></td>
             <td>
-<p>Argument trimmed of '.in' string.</p>
+
             </td>
         </tr>
     </tbody>
@@ -1118,7 +1117,7 @@ by trimming '.in'.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-unit~4"></span>
+              <span class="anchor" id="variable-unit~2"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1188,7 +1187,7 @@ by trimming '.in'.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-unit~5"></span>
+              <span class="anchor" id="variable-unit~3"></span>
               integer,
             </td>
 <td>intent(out)</td>
