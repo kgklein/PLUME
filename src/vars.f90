@@ -247,10 +247,15 @@ module vars
    logical :: writeOut
   !! Enables or suppressed output to screen.
 
-   character(100) :: dataName
+   ! Allow one extra character to detect overlength namelist values.
+   integer, parameter, public :: path_limit = 4096
+   ! Directory and prefix plus generated scan labels, indices and extensions.
+   integer, parameter, public :: path_buffer = 2*path_limit + 256
+
+   character(path_limit+1) :: dataName
   !! Data Subdirectory where output is stored.
 
-   character(100) :: outputName
+   character(path_limit+1) :: outputName
   !! Common name string for output files.
 
    character(100) :: print_Name
@@ -313,7 +318,7 @@ module vars
    !! substepping between nRad points.
    !! Invoke Linear Interpolation between points
 
-   character(100) :: modelName
+   character(path_limit+1) :: modelName
   !!Input file name for radial model
 
    real, dimension(:), allocatable :: radius
@@ -588,7 +593,7 @@ contains
       implicit none
       integer :: unit_no, i
       logical :: exists
-      character(240) :: metadata_file
+      character(:), allocatable :: metadata_file
       metadata_file = 'data/'//trim(dataName)//'/normalization_'//trim(outputName)//'.txt'
       if (normalization /= 'd_ref') then
          ! Reusing an output name must not leave a d_ref label on rho_ref data.

@@ -66,8 +66,20 @@ The first species is the reference.
 | <a id="param-kn"></a>`Kn` (real) | `1e+30` | Neutral mean free path / selected reference length. Units: Kn_d=Kn_rho\*sqrt(beta_R\*alpha_R). Values: positive physical mean free path ratio; incomplete finite/positivity validation. | See group workflow / tests |
 | <a id="param-writeout"></a>`writeOut` (logical) | **No safe default** | Verbosity control for screen output, not a prohibition on files. Units: logical. Values: .true.  or  .false.. | [adaptive_bessel.in](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in) |
 | <a id="param-warnings_to_stdout"></a>`warnings_to_stdout` (logical) | `.false.` | Copy warnings from .warn to stdout, independently of `writeOut`. Units: logical. Values: .true. or .false.. | See [warning output](output.md#warning-output) |
-| <a id="param-dataname"></a>`dataName` (character(100)) | **No safe default** | Subdirectory under data/ for output. Units: path. Values: existing relative data subdirectory. | [adaptive_bessel.in](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in) |
-| <a id="param-outputname"></a>`outputName` (character(100)) | **No safe default** | Common prefix for mode/maps/metadata outputs. Units: filename component. Values: output basename. | [adaptive_bessel.in](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in) |
+| <a id="param-dataname"></a>`dataName` (character, up to 4096 characters) | **No safe default** | Subdirectory under data/ for output. Units: path. Values: existing relative data subdirectory. | [adaptive_bessel.in](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in) |
+| <a id="param-outputname"></a>`outputName` (character, up to 4096 characters) | **No safe default** | Common prefix for mode/maps/metadata outputs. Units: filename component. Values: output basename. | [adaptive_bessel.in](https://raw.githubusercontent.com/kgklein/PLUME/main/inputs/example/adaptive_bessel.in) |
+
+### File paths
+
+Pass the full or relative path to the `.in` file on the command line.
+PLUME reads this path at its supplied length and writes a scratch file beside the input file.
+The input directory must be writable.
+
+Create the output directory before running PLUME. For example, `dataName='runs/case01'`
+and `outputName='wave'` place the dispersion map at `data/runs/case01/dispersion_wave.map`.
+The 4096-character limit applies separately to `dataName`, `outputName`, and the radial
+model prefix `modelName`. Filesystem limits apply to each component and the complete
+path, including any prefixes and suffixes PLUME adds.
 
 <a id="species-species_n"></a>
 
@@ -168,7 +180,7 @@ The following &radial_input and selected &k_range fields are retained for option
 |---|---|---|---|---|
 | <a id="param-nrad"></a>`nRad` (integer) | **No safe default** | Number of radial model rows. Units: count. Values: positive required model-row count. | Experimental option5. Requires modelName0.rad and one species table per population.  | Experimental; no primary input |
 | <a id="param-nrad_sub"></a>`nRad_sub` (integer) | `1` | Radial interpolation substeps. Units: count. Values: positive intended. | Option5. Default 1; interpolate in selected input variables, not generally invariant between normalizations. | Experimental; no primary input |
-| <a id="param-modelname"></a>`modelName` (character(100)) | **No safe default** | Prefix of &lt;modelName&gt;0.rad globals and &lt;modelName&gt;s.rad species tables. Units: path. Values: valid input model basename/path. | Option5. Global rows radius,beta,vtp; species rows radius,tau,mu,alpha,Q,D,U.  | Experimental; no primary input |
+| <a id="param-modelname"></a>`modelName` (character, up to 4096 characters) | **No safe default** | Prefix of &lt;modelName&gt;0.rad globals and &lt;modelName&gt;s.rad species tables. Units: path. Values: valid input model basename/path. | Option5. Global rows radius,beta,vtp; species rows radius,tau,mu,alpha,Q,D,U.  | Experimental; no primary input |
 | <a id="param-radial_heating"></a>`radial_heating` (logical) | **No safe default** | Request historical radial heating. Units: logical. Values: .true.  or  .false.. | Experimental radial option5. Corrected radial_heating rejected; use legacy all-kinetic; k_range rad_heat/rad_eigen are read but are not assigned to scan diagnostic fields (global radial flags control output). | Experimental; no primary input |
 | <a id="param-radial_eigen"></a>`radial_eigen` (logical) | **No safe default** | Request radial fields/moments. Units: logical. Values: .true.  or  .false.. | Experimental radial option5. Corrected radial_heating rejected; use legacy all-kinetic; k_range rad_heat/rad_eigen are read but are not assigned to scan diagnostic fields (global radial flags control output).  | Experimental; no primary input |
 | <a id="param-k_scan"></a>`k_scan` (integer) | **No safe default** | Radial wavevector selection:0 fixed,1 kz,2 kp,3 magnitude,4 angle,5 kp/kz plane,6 angle/magnitude plane. Units: enumeration. Values: 0..6. | Option5. Selects different &k_range namelist layouts; cold-containing radial unsupported.  | Experimental; no primary input |

@@ -13,7 +13,7 @@
 !=============================================================================!
 !=============================================================================!
 module fpc
-  use vars, only: emit_warning
+  use vars, only: emit_warning, path_buffer
   !! Perturbed distribution function calculation from eigenfunctions and
   !! associated routines to calculate the FPC from it
 
@@ -48,13 +48,13 @@ contains
       integer, intent(in) :: wrootindex
       !! Index of the root to compute fs1 and FPC for
 
-      character(1000) :: filename
+      character(path_buffer) :: filename
       !! Output File name
 
-      character(1000) :: outputPath
+      character(path_buffer) :: outputPath
       !! Output folder
 
-      character(1000) :: cmd
+      character(path_buffer) :: cmd
       !! Varaible to store command line commands
 
       real    :: vxi, vyi, vzi
@@ -1062,13 +1062,13 @@ contains
       integer, intent(in) :: wrootindex
       !! index of selected root
 
-      character(1000) :: filename
+      character(path_buffer) :: filename
       !! Output File name
 
-      character(1000) :: outputPath
+      character(path_buffer) :: outputPath
       !! Output folder
 
-      character(1000) :: cmd
+      character(path_buffer) :: cmd
       !! Varaible to store command line commands
 
       real    :: vperpi, vpari

@@ -11,7 +11,7 @@
 !=============================================================================!
 !=============================================================================!
 module functions
-  use vars, only: emit_warning, initialize_warnings, warnings_to_stdout
+  use vars, only: emit_warning, initialize_warnings, warnings_to_stdout, path_limit, path_buffer
   !!Calculates Misc. functions, esp. I/O operations.
    implicit none
    private
@@ -31,7 +31,7 @@ module functions
    integer, save ::error_unit_no = stdout_unit
   !! Index for outputing error messages.
 
-   character(100) :: runname
+   character(:), allocatable :: runname
   !! String for input file parameters.
 
    public :: read_in_params, read_map_input, read_scan_input, read_guess_input
@@ -87,10 +87,11 @@ contains
 
       call get_unused_unit(input_unit_no)
       call get_runname(runname)
-      runname = trim(runname)//".in"
       unit = input_unit_no
       open (unit=unit, file=runname, status='old', action='read')
       read (unit=unit, nml=params)
+      if (len_trim(dataName) > path_limit) error stop 'ERROR: dataName exceeds path_limit'
+      if (len_trim(outputName) > path_limit) error stop 'ERROR: outputName exceeds path_limit'
       call initialize_warnings()
       if (z_backend/='faddeeva' .and. z_backend/='legacy') &
            error stop 'ERROR: z_backend must be faddeeva or legacy.'
@@ -271,7 +272,6 @@ contains
   !Append the .in file as first argument in executable
   call get_runname(runname)
   !ie ./plume.e system.in
-  runname=trim(runname)//".in"
    
   call get_unused_unit (input_unit_no)
   unit=input_unit_no
@@ -324,7 +324,6 @@ end subroutine read_map_input
 
       call get_unused_unit(input_unit_no)
       call get_runname(runname)
-      runname = trim(runname)//".in"
       unit = input_unit_no
       open (unit=unit, file=runname, status='old', action='read')
 
@@ -426,7 +425,6 @@ end subroutine read_map_input
 
       call get_unused_unit(input_unit_no)
       call get_runname(runname)
-      runname = trim(runname)//".in"
       unit = input_unit_no
       open (unit=unit, file=runname, status='old', action='read')
 
@@ -485,7 +483,7 @@ end subroutine read_map_input
       integer :: ir
   !!Radial index.
 
-      character(100) :: readName
+      character(path_buffer) :: readName
   !!String for reading parameters for radial scan.
 
       !Dummy values for reading in:
@@ -517,7 +515,6 @@ end subroutine read_map_input
       !Append the .in file as first argument in executable
       call get_runname(runname)
       !ie ./plume.e system.in
-      runname = trim(runname)//".in"
 
       call get_unused_unit(input_unit_no)
       unit = input_unit_no
@@ -583,7 +580,6 @@ end subroutine read_map_input
   enddo
   
   call get_runname(runname)
-  runname=trim(runname)//".in"
   
   !Determine K range which will be explored
   select case(k_scan)
@@ -658,6 +654,7 @@ end subroutine read_map_input
        radial_heating, radial_eigen, k_scan
   nRad_sub = 1
   read (unit=unit,nml=radial_input)
+  if (len_trim(modelName) > path_limit) error stop 'ERROR: modelName exceeds path_limit'
   if (radial_heating .and. heating_convention=='corrected') &
        error stop 'ERROR: corrected radial heating is deferred; use legacy for historical radial diagnostics.'
 
@@ -1110,24 +1107,19 @@ end subroutine read_map_input
 !-=-=-=-=
 !-=-=-=-=
    subroutine get_runname(runname)
-  !! Get runname for output files from input argument
-  !! by trimming '.in'.
+  !! Read the complete input path, including the .in extension.
       implicit none
-      integer       :: l
-    !! Length of argument.
-      character(100) :: arg
-    !! Argument after executable.
-      character(100), intent(out) :: runname
-    !! Argument trimmed of '.in' string.
+      character(:), allocatable, intent(out) :: runname
+      integer :: l, ios
 
-      !Get the first argument of the program execution command
-      call getarg(1, arg)
-
-      !Check if this is the input file and trim .in extension to get runname
-      l = len_trim(arg)
-      if (l > 3 .and. arg(l - 2:l) == ".in") then
-         runname = arg(1:l - 3)
-      end if
+      call get_command_argument(1, length=l, status=ios)
+      if (ios /= 0 .or. l <= 3) error stop 'ERROR: expected a .in input path'
+      allocate(character(l) :: runname)
+      call get_command_argument(1, value=runname, status=ios)
+      if (ios /= 0) error stop 'ERROR: cannot read input path'
+      l = len_trim(runname)
+      if (l <= 3) error stop 'ERROR: expected a .in input path'
+      if (runname(l-2:l) /= '.in') error stop 'ERROR: expected a .in input path'
    end subroutine get_runname
 !------------------------------------------------------------------------------
 
